@@ -9,6 +9,10 @@ recompiled to native ARM64 code, running on the Switch 2 under [kaiHEN](https://
 > **This project stands on two others.** recomp-nx recompiled the game and made it run on the Switch: the renderer, the
 > settings menu, the shader lists and the game's fixes are theirs. RAMIEL worked out how such a port runs on the
 > Switch 2. What was done here is joining the two and making them fit. If you like it, star *their* repositories.
+>
+> This is an independent project with a name of its own, *FF XIII-2 recomp*. FNXF XIII-2 and Gungnir are the names of their projects; they did
+> not make, check or approve this build, and are not responsible for it. To recomp-nx, RAMIEL and everyone in the [credits](#credits): if you
+> want something changed, in the name, the credits or anything else, open an issue and it will be done.
 
 > **No game files are included. Bring your own game.** You need your **own**, legally obtained Xbox 360 copy of Final Fantasy XIII-2 and its
 > Title Update 6. No game files are hosted here or in any repository this page links to, and there is no NRO: you build your own from your copy.

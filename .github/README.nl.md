@@ -9,6 +9,10 @@ ARM64-code, op de Switch 2 onder [kaiHEN](https://github.com/ouncebrew/kaihen).
 > **Dit project staat op de schouders van twee andere.** recomp-nx heeft de game omgezet en op de Switch laten draaien.
 > RAMIEL heeft uitgezocht hoe zo'n port op de Switch 2 werkt. Hier zijn die twee samengevoegd en passend gemaakt. Vind je
 > het mooi, geef dan *hun* projecten een ster.
+>
+> Dit is een zelfstandig project met een eigen naam, *FF XIII-2 recomp*. FNXF XIII-2 en Gungnir zijn de namen van hun projecten. Zij hebben
+> deze versie niet gemaakt, nagekeken of goedgekeurd en zijn er niet verantwoordelijk voor. Willen recomp-nx, RAMIEL of iemand anders uit
+> de dankwoorden iets anders zien, open dan een issue; dan passen we het aan.
 
 > **Er zijn geen gamebestanden inbegrepen. Gebruik je eigen game.** Je hebt je **eigen**, legaal verkregen Xbox 360-exemplaar van Final Fantasy
 > XIII-2 nodig, met Title Update 6. Hier en in de repo's waar deze pagina naar linkt staan geen gamebestanden, en er is geen NRO: je bouwt

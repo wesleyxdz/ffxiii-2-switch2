@@ -152,7 +152,8 @@ Clean up:   docker rmi ffxiii2-switch2-kit
 8. PLEASE
 ---------
 Do not share the .nro you built, or your game files: both hold the game's own code and data.
-Report problems with this version on its own GitHub page, not to recomp-nx or RAMIEL.
+This is an independent project: recomp-nx and RAMIEL did not make or approve this build. Report problems with it on its own
+GitHub page, not to them.
 Enjoying it? Give their projects a star. They made this possible:
   https://github.com/recomp-nx/fnxf_xiii-2
   https://github.com/RAM-1EL/gungnir
