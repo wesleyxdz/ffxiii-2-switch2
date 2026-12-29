@@ -203,7 +203,8 @@ sdmc:/switch/fnxf_xiii-2/
 ```
 
 The first start shows the settings menu ([what to choose](#settings)), then compiles the game's shaders behind a progress screen. On a fast
-**microSD Express** card, the type made for the Switch 2, that takes **about 25 minutes** on average. It happens once; keep the console on its charger. If it fails or stays on the same number, delete `shaders/` and put the three
+**microSD Express** card, the type made for the Switch 2, that takes **about 25 minutes** on average. On an older,
+slower SD card it can take longer, and the game itself may run less smoothly. It happens once; keep the console on its charger. If it fails or stays on the same number, delete `shaders/` and put the three
 `.txt` files back.
 
 Saves go to `sdmc:/switch/fnxf_xiii-2/User/`. The DLC list and folder layout are in [FNXF XIII-2's README](../README.md).

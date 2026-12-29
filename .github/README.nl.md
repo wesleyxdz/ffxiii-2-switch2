@@ -44,7 +44,7 @@ Versie 1.0, 29 december 2026, getest door één persoon op één console:
    (Linux: `./build-with-docker.sh`).
 4. Kopieer de map `switch` uit `for-your-sd-card` naar je SD-kaart.
 5. Bij de eerste start maakt de game eenmalig alle shaders. Op een snelle **microSD Express-kaart**, het type voor de Switch 2, duurt dat
-   **gemiddeld ongeveer 25 minuten**. Laat de console aan de lader.
+   **gemiddeld ongeveer 25 minuten**. Op een oudere, tragere SD-kaart kan het langer duren en kan ook de game zelf minder goed draaien. Laat de console aan de lader.
 
 **[INSTRUCTIONS.txt](../INSTRUCTIONS.txt)** legt elke stap uit, met de volledige mappenstructuur (Engels). De bouwdoos is nieuw
 en wordt nog getest; de route met de hand is van begin tot eind getest. Liever alles met de hand? Dat staat op
