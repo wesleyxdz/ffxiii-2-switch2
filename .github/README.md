@@ -203,7 +203,7 @@ sdmc:/switch/fnxf_xiii-2/
 ```
 
 The first start shows the settings menu ([what to choose](#settings)), then compiles the game's shaders behind a progress screen. On a fast
-**microSD Express** card, the type made for the Switch 2, that takes **about 25 minutes** on average. On an older,
+**microSD Express** card, the type made for the Switch 2, that takes **about 20 minutes** on average. On an older,
 slower SD card it can take longer, and the game itself may run less smoothly. It happens once; keep the console on its charger. If it fails or stays on the same number, delete `shaders/` and put the three
 `.txt` files back.
 
@@ -240,7 +240,7 @@ The percentage is how far the resolution may drop in busy scenes; in quiet ones 
 - Gameplay speed at 60 fps looked right in that session; it has not been compared with the original side by side.
 - Very short slowdowns happen now and then when the game needs a shader it has not met before (seen in the first battle, as in
   Gungnir). It is kept for the next time.
-- The first start compiles all shaders, once: about 25 minutes on average on a fast microSD Express card.
+- The first start compiles all shaders, once: about 20 minutes on average on a fast microSD Express card.
 
 ## Reporting a bug
 
