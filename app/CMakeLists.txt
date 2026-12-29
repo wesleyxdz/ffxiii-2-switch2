@@ -348,7 +348,7 @@ if(IS_DIRECTORY "${FNXF_XIII_2_TEX_DIR}" OR FNXF_XIII_2_ROMFS_SHADER_FILES)
     set(FNXF_XIII_2_ROMFS_ARG ROMFS "${FNXF_XIII_2_ROMFS_DIR}")
 endif()
 rexglue_switch_add_nro(fnxf_xiii_2
-    NAME "FNXF XIII-2"
+    NAME "FF XIII-2 recomp"
     AUTHOR "recomp-nx, RAMIEL, wesleyxdz"
     VERSION "1.0.2"
     ${FNXF_XIII_2_ICON_ARG}

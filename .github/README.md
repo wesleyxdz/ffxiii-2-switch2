@@ -171,7 +171,7 @@ The translated code stays on your machine (`app/generated/` is ignored by git). 
    (On Linux, open `out/sd` in your file manager.)
 3. Copy the `switch` folder to the root of the SD card. If the card already has a `switch` folder, let them merge. Eject the card
    safely.
-4. Start kaiHEN and hbmenu, and choose **FNXF XIII-2**.
+4. Start kaiHEN and hbmenu, and choose **FF XIII-2 recomp**.
 
 The result (note the hyphen in the folder's name):
 

@@ -101,7 +101,7 @@ The game adds these by itself: User\ (your saves), log\, logs\, boot.txt and mor
 
 5. THE FIRST START
 ------------------
-1. Start kaiHEN, then hbmenu, and choose FNXF XIII-2.
+1. Start kaiHEN, then hbmenu, and choose FF XIII-2 recomp.
 2. The settings menu opens. These settings were tested, docked on a TV, at 60 fps:
 
      Docked settings             Frame interval       1   (60 fps; 2 is 30 fps)
