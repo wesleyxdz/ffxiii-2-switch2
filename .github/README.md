@@ -11,7 +11,7 @@ recompiled to native ARM64 code, running on the Switch 2 under [kaiHEN](https://
 > [!WARNING]
 > **This is the first release. Expect bugs.** It was tested by one person, on one console, and only in the first part of the game.
 > - The game can **crash, freeze or stop loading**, also in places where it worked before.
-> - You may see **graphics or sound errors, slowdowns and stutter**.
+> - You may see **graphics or sound errors, slowdowns and stutter**. **Cutscenes can stutter and show screen tearing.**
 > - Later areas, DLC and a full playthrough are **untested**. You could get stuck.
 > - **Save often, in more than one slot**, and copy `/switch/fnxf_xiii-2/User/` to your PC now and then. A save can be lost or damaged.
 > - Something wrong? Copy `boot.txt`, `log` and `logs` **before you start the game again**, and open an issue here. Please do not report it
@@ -75,7 +75,7 @@ the console's firmware for this.
 **[INSTRUCTIONS.txt](../INSTRUCTIONS.txt)** explains every step, with the complete folder structure for the PC and the SD card, the settings,
 and what to do when something goes wrong.
 
-> The kit is new and its own test is still running. The route [by hand](#by-hand-what-you-need) was followed from an empty Ubuntu machine to a
+> The kit was run from start to finish, and the game it built was played on a Switch 2: it starts, and a save loads. The route [by hand](#by-hand-what-you-need) was followed from an empty Ubuntu machine to a
 > finished build on 29 December 2026, in about 40 minutes. If the kit gives you trouble, use that one, and please open an issue.
 
 The rest of this page does the same by hand, without the kit.
@@ -247,6 +247,7 @@ The percentage is how far the resolution may drop in busy scenes; in quiet ones 
 
 - Tested in one play session on one console. Areas after New Bodhum, DLC and a full playthrough are not confirmed.
 - Gameplay speed at 60 fps looked right in that session; it has not been compared with the original side by side.
+- Cutscenes can stutter and show screen tearing (a horizontal break in the picture).
 - Very short slowdowns happen now and then when the game needs a shader it has not met before (seen in the first battle, as in
   Gungnir). It is kept for the next time.
 - The first start compiles all shaders, once: about 20 minutes on average on a fast microSD Express card.

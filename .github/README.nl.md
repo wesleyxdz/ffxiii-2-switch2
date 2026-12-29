@@ -11,7 +11,8 @@ ARM64-code, op de Switch 2 onder [kaiHEN](https://github.com/ouncebrew/kaihen).
 > [!WARNING]
 > **Dit is de eerste release. Reken op fouten.** Hij is getest door één persoon, op één console, en alleen in het eerste deel van de game.
 > - De game kan **crashen, vastlopen of niet verder laden**, ook op plekken waar het eerder goed ging.
-> - Je kunt **beeld- of geluidsfouten, vertragingen en haperingen** tegenkomen.
+> - Je kunt **beeld- of geluidsfouten, vertragingen en haperingen** tegenkomen. **Cutscenes kunnen haperen en tearing hebben** (een
+>   horizontale breuk in het beeld).
 > - Latere gebieden, DLC en de hele game uitspelen zijn **niet getest**. Je kunt vast komen te zitten.
 > - **Sla vaak op, in meer dan één slot**, en kopieer `/switch/fnxf_xiii-2/User/` af en toe naar je pc. Een save kan verloren of stuk gaan.
 > - Gaat er iets mis? Kopieer `boot.txt`, `log` en `logs` **voordat je de game opnieuw start**, en open hier een issue. Meld het niet bij
@@ -55,8 +56,8 @@ Versie 1.0, 29 december 2026, getest door één persoon op één console:
 5. Bij de eerste start maakt de game eenmalig alle shaders. Op een snelle **microSD Express-kaart**, het type voor de Switch 2, duurt dat
    **gemiddeld ongeveer 20 minuten**. Op een oudere, tragere SD-kaart kan het langer duren en kan ook de game zelf minder goed draaien. Laat de console aan de lader.
 
-**[INSTRUCTIONS.txt](../INSTRUCTIONS.txt)** legt elke stap uit, met de volledige mappenstructuur (Engels). De bouwdoos is nieuw
-en wordt nog getest; de route met de hand is van begin tot eind getest. Liever alles met de hand? Dat staat op
+**[INSTRUCTIONS.txt](../INSTRUCTIONS.txt)** legt elke stap uit, met de volledige mappenstructuur (Engels). De bouwdoos is van begin
+tot eind gedraaid, en de game die eruit kwam is op een Switch 2 gespeeld. Ook de route met de hand is getest. Liever alles met de hand? Dat staat op
 de [Engelse pagina](README.md#by-hand-what-you-need).
 
 **Geteste instellingen (docked, op de tv):** Frame interval 1, resolutie 1920x1080, dynamic resolution 70%, MSAA 2x en FSR 1. Voor handheld
