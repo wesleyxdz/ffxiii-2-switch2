@@ -50,7 +50,7 @@ The build that was tested has no profile-guided optimisation yet.
 | Switch 2 firmware | 23.0.1 |
 | [Civ-Autoloader](https://github.com/SeanHeuc/civ-autoloader) by SeanHeuc | 1.5, on an ESP32-WROOM |
 | [kaiHEN](https://github.com/SeanHeuc/kaihen/releases/tag/20261208.1), SeanHeuc's fork of [ouncebrew's](https://github.com/ouncebrew/kaihen) | 20261208.1 |
-| SD card | 256 GB, exFAT |
+| SD card | microSD Express, 256 GB, exFAT |
 
 Other versions may work just as well; they have not been tried. This page does not cover setting these up: follow their own guides, and do not update
 the console's firmware for this.
@@ -202,8 +202,8 @@ sdmc:/switch/fnxf_xiii-2/
 └── shaders/           fnxf_xiii_2_uam_paths_release.txt, fnxf_xiii_2_variants_release.txt, pipeline_list_release.txt
 ```
 
-The first start shows the settings menu ([what to choose](#settings)), then compiles the game's shaders behind a progress screen. That takes a while and
-happens once; keep the console on its charger. If it fails or stays on the same number, delete `shaders/` and put the three
+The first start shows the settings menu ([what to choose](#settings)), then compiles the game's shaders behind a progress screen. On a fast
+**microSD Express** card, the type made for the Switch 2, that takes **about 25 minutes** on average. It happens once; keep the console on its charger. If it fails or stays on the same number, delete `shaders/` and put the three
 `.txt` files back.
 
 Saves go to `sdmc:/switch/fnxf_xiii-2/User/`. The DLC list and folder layout are in [FNXF XIII-2's README](../README.md).
@@ -239,7 +239,7 @@ The percentage is how far the resolution may drop in busy scenes; in quiet ones 
 - Gameplay speed at 60 fps looked right in that session; it has not been compared with the original side by side.
 - Very short slowdowns happen now and then when the game needs a shader it has not met before (seen in the first battle, as in
   Gungnir). It is kept for the next time.
-- The first start compiles all shaders, once.
+- The first start compiles all shaders, once: about 25 minutes on average on a fast microSD Express card.
 
 ## Reporting a bug
 

@@ -120,8 +120,9 @@ The game adds these by itself: User\ (your saves), log\, logs\, boot.txt and mor
                                  Upscaler             FSR 1
 
    Handheld (not tested yet): the same, with Resolution 1280x720.
-3. Choose Start. The console now makes all the shaders. That takes a while, and happens only once.
-   Keep it on the charger and do not close the game.
+3. Choose Start. The console now makes all the shaders. On a fast microSD Express card (the type
+   made for the Switch 2) that takes about 25 minutes on average. It happens only once.
+   Keep the console on the charger and do not close the game.
 4. Play. L3 + R3 shows the frames per second.
 
 To open the settings menu later, hold A, L or R while the game starts.
