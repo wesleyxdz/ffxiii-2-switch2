@@ -1,0 +1,22 @@
+# Builds and their outputs, the code generator a kit brings, profile runs
+/out/
+/bin/
+/pgo/
+/pgo-o2/
+__pycache__/
+# Switch 2 port: local outputs
+out-codegen.log
+*.orig
+*.rej
+out-nx2-*.log
+app/fnxf_xiii_2_manifest.batched.toml
+app/generated/
+/merge-work/
+/game/
+/for-your-sd-card/
+/put-your-game-here/*
+!/put-your-game-here/PUT-YOUR-ISO-AND-TITLE-UPDATE-HERE.txt
+# Links to the installed headers, made by switch2/tools/build.sh
+/switch2/drako/drako3d.h
+/switch2/drako/drako3d.hpp
+/switch2/drako/uam2rt.h

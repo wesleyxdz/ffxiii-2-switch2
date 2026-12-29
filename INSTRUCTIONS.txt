@@ -1,0 +1,162 @@
+FINAL FANTASY XIII-2 ON THE NINTENDO SWITCH 2
+=============================================
+FNXF XIII-2 by recomp-nx, with the Switch 2 layer of Gungnir by RAMIEL.
+
+You put in your own disc and title update; you get out a folder for your SD card.
+NO GAME FILES ARE INCLUDED. BRING YOUR OWN GAME. WE DO NOT SUPPORT PIRACY.
+You need your own, legally obtained Xbox 360 copy of Final Fantasy XIII-2 and its Title Update 6. There is no ready-made
+program either: you build your own from your copy. Do not ask for, share or link to game files, ISOs or built NROs.
+
+Experimental homebrew. Use it at your own risk.
+
+
+1. WHAT YOU NEED
+----------------
+[ ] A Switch 2 that can start kaiHEN and hbmenu, with about 12 GB free on the SD card.
+[ ] Your own Final Fantasy XIII-2 Xbox 360 disc as an .iso file.
+      Title ID 53510806, Media ID 02E81F15
+[ ] Title Update 6 for that disc (version 0.0.6.11). It is a file without extension, about 31 MB, and its name starts
+      with "tu". On an Xbox 360 it is in Content\0000000000000000\53510806\000B0000\
+      If yours is in a .zip, unpack it first.
+[ ] A PC with 16 GB of memory and about 60 GB of free space. On Windows, Docker gets half of the memory: about 8 GB,
+      which is what the build needs.
+[ ] Docker Desktop (Windows): https://www.docker.com/products/docker-desktop/
+      Install it, start it, and wait until it says that it is running. On Linux, Docker itself is enough.
+
+
+2. ON THE PC: PUT YOUR FILES IN
+-------------------------------
+Unpack this download to a short path, such as C:\ff132. Then put your two files here:
+
+  C:\ff132\
+  |-- INSTRUCTIONS.txt                 this file
+  |-- build-with-docker.bat            Windows: double-click this
+  |-- build-with-docker.sh             Linux: run this
+  |-- put-your-game-here\
+  |   |-- FFXIII-2.iso                 <-- YOUR disc (any name, ending in .iso)
+  |   `-- tu0000000b_00000000          <-- YOUR Title Update 6 (its name starts with "tu")
+  `-- (other folders: leave them alone)
+
+Only these two files. No second .iso, no other title updates, no .zip.
+
+
+3. ON THE PC: BUILD
+-------------------
+Windows: double-click build-with-docker.bat
+Linux:   ./build-with-docker.sh
+
+The first time takes long: it makes the tools (an hour or more on a slow PC) and then your game (about half an hour).
+The window shows four steps:
+
+  1/4 your game files     unpacks the disc and the title update
+  2/4 checking them       every file must be exactly the right version
+  3/4 building            translates and compiles the game
+  4/4 the folder for the SD card
+
+It is done when it says READY. You then have:
+
+  C:\ff132\
+  `-- for-your-sd-card\
+      `-- switch\
+          `-- fnxf_xiii-2\             about 8.3 GB
+
+
+4. ON THE SD CARD
+-----------------
+Copy the folder "switch" from "for-your-sd-card" to the root of the SD card. If the card has a "switch" folder already, let
+Windows merge the two. Eject the card safely.
+
+This is what must be on the card. Mind the hyphen in fnxf_xiii-2.
+
+  SD card
+  `-- switch\
+      `-- fnxf_xiii-2\
+          |-- fnxf_xiii-2.nro                    the program you built
+          |-- assets\                            your game
+          |   |-- default.xex      default.xexp
+          |   |-- z0070.xex        z0070.xexp
+          |   |-- z0130.xex        z0130.xexp
+          |   |-- z0160.xex        z0160.xexp
+          |   |-- z0161.xex        z0161.xexp
+          |   |-- filelist_patch_e.x360.bin
+          |   |-- filelist_patch_scr_e.x360.bin
+          |   |-- white_patch_e.x360.bin
+          |   |-- white_patch_scr_e.x360.bin
+          |   |-- fnxf_xiii_2_hashes.txt
+          |   |-- nxeart
+          |   `-- alba_data\
+          |       |-- img.key
+          |       |-- movie\                     moviee.x360.bin
+          |       |-- sys\                       filelists and white_*.x360.bin
+          |       `-- zone\                      white_z0010e_img.x360.bin and the others
+          |-- dlcs\                              empty; for DLC, see README.md
+          |-- lang\                              empty; for language packs (optional)
+          `-- shaders\
+              |-- fnxf_xiii_2_uam_paths_release.txt
+              |-- fnxf_xiii_2_variants_release.txt
+              `-- pipeline_list_release.txt
+
+The game adds these by itself: User\ (your saves), log\, logs\, boot.txt and more files in shaders\.
+
+
+5. THE FIRST START
+------------------
+1. Start kaiHEN, then hbmenu, and choose FNXF XIII-2.
+2. The settings menu opens. These settings were tested, docked on a TV, at 60 fps:
+
+     Docked settings             Frame interval       1   (60 fps; 2 is 30 fps)
+                                 Resolution           1920x1080
+                                 Dynamic resolution   70%
+     Shared graphics settings    Anti-aliasing        MSAA 2x
+                                 Upscaler             FSR 1
+
+   Handheld (not tested yet): the same, with Resolution 1280x720.
+3. Choose Start. The console now makes all the shaders. That takes a while, and happens only once.
+   Keep it on the charger and do not close the game.
+4. Play. L3 + R3 shows the frames per second.
+
+To open the settings menu later, hold A, L or R while the game starts.
+
+
+6. IF SOMETHING GOES WRONG
+--------------------------
+On the PC
+  "Docker Desktop is not running"        Start Docker Desktop and wait until it is ready. Then try again.
+  "put exactly one .iso ..."             There is no .iso in put-your-game-here, or more than one.
+  "no title update package ..."          It is missing, or still in a .zip.
+  "these are not the files ..."          Another version of the disc, or another title update.
+  "the build failed", or "Killed"        Too little memory. Close other programs and try again. What was done is kept.
+                                         Still too little? Open a command prompt in this folder and type:
+                                           Windows:  set JOBS=2     then:  build-with-docker.bat
+                                           Linux:    JOBS=2 ./build-with-docker.sh
+  To start all over                      docker volume rm ffxiii2-switch2-work
+
+On the Switch 2
+  It is not in hbmenu                    Check the folder: \switch\fnxf_xiii-2\fnxf_xiii-2.nro
+  It complains about missing files       Compare the assets folder with the list in part 4.
+  The shaders stop at the same number    Delete everything in shaders\ and put the three .txt files back.
+  Very short slowdowns                   Normal the first time you see something new. It passes.
+  It crashes                             Do NOT start the game again yet. Copy boot.txt, log\ and logs\ from the card first,
+                                         and open an issue on the GitHub page with those files, where it happened,
+                                         and your settings.
+
+
+7. LATER
+--------
+Updating:   replace fnxf_xiii-2.nro. Your saves, settings and shaders stay.
+Saves:      \switch\fnxf_xiii-2\User\ . Copy that folder now and then as a backup.
+Clean up:   docker rmi ffxiii2-switch2-kit
+            docker volume rm ffxiii2-switch2-work
+
+
+8. PLEASE
+---------
+Do not share the .nro you built, or your game files: both hold the game's own code and data.
+Report problems with this version on its own GitHub page, not to recomp-nx or RAMIEL.
+Enjoying it? Give their projects a star. They made this possible:
+  https://github.com/recomp-nx/fnxf_xiii-2
+  https://github.com/RAM-1EL/gungnir
+
+The full list of everyone who made this possible, and how it was made: .github/README.md
+An unofficial fan project, not affiliated with or endorsed by SQUARE ENIX, Microsoft or Nintendo. No game files are
+included. FINAL FANTASY XIII-2 is (c) SQUARE ENIX. All trademarks belong to their owners.

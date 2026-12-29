@@ -1,0 +1,10 @@
+BRING YOUR OWN GAME. WE DO NOT SUPPORT PIRACY.
+
+Put two files in this folder:
+
+  1. the .iso of YOUR OWN Final Fantasy XIII-2 Xbox 360 disc   (Title ID 53510806, Media ID 02E81F15)
+  2. its Title Update 6, as the console stores it               (a file whose name starts with "tu"; not a .zip)
+
+Then double-click build-with-docker.bat (Windows) or run ./build-with-docker.sh (Linux).
+Nothing in this folder is ever uploaded: git ignores it.
+Everything is explained in INSTRUCTIONS.txt, one folder up.

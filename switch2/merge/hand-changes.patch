@@ -1,0 +1,1280 @@
+diff --git a/.github/README.md b/.github/README.md
+deleted file mode 100644
+index ce10cc42e12a71aa9e7c93e261dbe9ad4fe82611..0000000000000000000000000000000000000000
+--- a/.github/README.md
++++ /dev/null
+@@ -1,170 +0,0 @@
+-# Gungnir: Final Fantasy XIII on the Nintendo Switch 2
+-
+-> **Download: [Gungnir zip, on the releases page](https://github.com/RAM-1EL/gungnir/releases)**
+-> (under Assets; the "Source code" archives have no NRO).
+-> **Do not use fnxf_xiii_2's own releases on a Switch 2**: they are the Switch 1 build. The fnxf_xiii_2 links on this page
+-> are credits only.
+-
+-Gungnir is a Switch 2 port of **[fnxf_xiii_2](https://github.com/recomp-nx/fnxf_xiii_2) by recomp-nx**, the static
+-recompilation of the Xbox 360 release of Final Fantasy XIII for the Switch, running under
+-[kaiHEN](https://github.com/ouncebrew/kaihen). All the work of the recompilation itself, the renderer, the settings
+-menu and the language packs is fnxf_xiii_2's; Gungnir adds the Switch 2 layer.
+-
+-The name: Gungnir is Odin's spear, and Odin is Lightning's Eidolon.
+-
+-The game's PowerPC code is translated to native ARM64 code ahead of time (ReXGlue); the graphics go through
+-drako3d, the Switch 2's deko3d, and the game's shaders are compiled on the console by uam2.
+-
+-**No game file is included.** You need your own Final Fantasy XIII Xbox 360 discs.
+-
+-> **Experimental software. Use it at your own risk.** Running homebrew on the Switch 2 through kaiHEN is
+-> unofficial and carries risks, up to bricking the console. This port writes only to the SD card
+-> (`sdmc:/switch/fnxf_xiii_2/`), never to the console's storage, and every build is checked for it (see
+-> [Safety](#safety)), but it comes with no warranty of any kind (see [LICENSE](../LICENSE)).
+-
+-The code of this port is written with Claude (Anthropic's AI), under the direction of its author.
+-
+-## Status
+-
+-- Plays on the console with picture and sound (a tester played several hours in a row; a full playthrough is not done yet).
+-- 60 fps at 720p in handheld mode (the game's 60 fps setting); 1080p runs at 45-50 fps in handheld mode, limited by
+-  the GPU.
+-- The first start compiles all the game's shaders (about 22,400) in about 8 minutes, once.
+-
+-## You need
+-
+-- A Switch 2 running kaiHEN and hbmenu.
+-- Your own Final Fantasy XIII Xbox 360 discs (Title ID `535107E4`, disc 1 with Media ID `602A3E5A`), their
+-  contents extracted (for example from your own disc images with an Xbox 360 ISO extractor).
+-- About 17 GB free on the SD card (the discs' contents take about 15 GB).
+-
+-## Installing
+-
+-1. Download `Gungnir-<version>.zip` from [this repository's releases](https://github.com/RAM-1EL/gungnir/releases)
+-   (not fnxf_xiii_2's: those are the Switch 1 build) and copy its `switch` folder to the root of the SD card.
+-2. Copy the contents of **your disc 1** to `sdmc:/switch/fnxf_xiii_2/assets/`, then the contents of discs 2 and 3,
+-   skipping every file that is already there under the same name.
+-3. Start the game from hbmenu.
+-
+-The result:
+-
+-```
+-sdmc:/switch/fnxf_xiii_2/
+-├── fnxf_xiii_2.nro
+-├── assets/            your discs: default.xex, nxeart, white_data/...
+-├── lang/              language packs (pl.zip)
+-└── shaders/           fnxf_xiii_2_uam_paths_release.txt, fnxf_xiii_2_variants_release.txt, pipeline_list_release.txt
+-```
+-
+-The first start compiles the game's shaders behind a progress screen: **about 8 minutes**, only once. They are kept
+-in `shaders/`. If the compilation fails or seems stuck after an update, delete `sdmc:/switch/fnxf_xiii_2/shaders/` and
+-copy the three `.txt` files of the zip there again.
+-
+-Saves go to `sdmc:/switch/fnxf_xiii_2/User/`.
+-
+-## Settings
+-
+-The boot menu opens by itself at the first start; after that, hold **A, L or R** while the game starts to open it
+-again. It sets the language, the frame interval (1 = 60 fps, 2 = 30 fps), the 3D resolution, anti-aliasing and the
+-upscaler, with separate pages for handheld and docked play and a shared page for anti-aliasing and the upscaler.
+-
+-Recommended settings:
+-
+-| Mode | Frame interval | Resolution | Upscaler |
+-| --- | --- | --- | --- |
+-| Handheld | 1 (60 fps) | 1280x720 | FSR 1 |
+-| Handheld, sharper | 1 | 1600x900 | FSR 1 (a little short of 60 fps in busy scenes) |
+-| Docked | | 1920x1080 | |
+-
+-1920x1080 in handheld mode runs at 45-50 fps. Press **L3 + R3** in game to show a performance counter (frames per
+-second, average and longest frame).
+-
+-## Known limits
+-
+-- The first start compiles the game's shaders: about 8 minutes, once.
+-- Short hitches can happen in game when the game needs a shader variant it has not met before; it is compiled on the
+-  spot and kept for the next time.
+-- 1920x1080 in handheld mode runs at 45-50 fps: the GPU is the limit there.
+-- One crash in testing (after about 4 minutes of play) is still unexplained, and could not be reproduced since.
+-- A crash shows kaiHEN's generic error screen only: see [Reporting a bug](#reporting-a-bug).
+-- The game's other languages come from fnxf_xiii_2's language packs (`lang/`), as upstream.
+-
+-## Reporting a bug
+-
+-Open an issue and say what you were doing, where in the game, and in which mode (handheld or docked) with which
+-settings. **After a crash, do not start the game again before you have copied the logs**: a new start can replace
+-them. Take the SD card's `sdmc:/switch/fnxf_xiii_2/log` folder (with `rex_crash.log` in it, if there is
+-one), zip it and attach it to the issue.
+-
+-No `fnxf_xiii_2.toml` comes with the release on purpose: the one used in development turns on performance
+-measurements (frame timing and a GPU profile written to the log every 10 seconds) that cost a little speed. Do not
+-add one unless you are asked to.
+-
+-## Safety
+-
+-Every build runs `switch2/check-elf.sh` before the NRO is written:
+-
+-- `switch2/nand-guard.sh`: no linked function that writes to the console's NAND or system storage;
+-- no read of the `cntvct_el0` register (kaiHEN ends the process on it).
+-
+-The port has no updater. It does not use the network, except a developer log over TCP that is off unless
+-`log_network` is set in its configuration.
+-
+-## Building
+-
+-The NRO is built on Linux (or WSL) with devkitPro's devkitA64, ounce-devkit (libounce) and the drako3d / uam2 libraries
+-of ouncebrew, from your own `default.xex`: the translated game code is generated on your machine and never stored in
+-this repository (`app/generated/` is ignored).
+-
+-1. Put `default.xex` from your disc 1 in `app/assets/`.
+-2. Generate the code (the host tools must be built without the Switch flags):
+-   ```
+-   env -u CFLAGS -u CXXFLAGS -u LDFLAGS -u CPPFLAGS CC=clang-20 CXX=clang++-20 python3 build_switch.py --codegen-only --batched
+-   ```
+-3. Configure and build for the Switch 2:
+-   ```
+-   cmake -S app -B out/nx2 -G Ninja -DCMAKE_BUILD_TYPE=Release \
+-       -DCMAKE_TOOLCHAIN_FILE=$PWD/switch2/cmake/switch2-devkitA64.cmake -DREXSDK_DIR=$PWD/sdk \
+-       -DREX_OUTPUT_DIR=$PWD/out/nx2/sdk-lib
+-   env -u CFLAGS -u CXXFLAGS -u LDFLAGS -u CPPFLAGS DEVKITPRO=/opt/devkitpro ninja -C out/nx2
+-   ```
+-   `app/cmake/fnxf_xiii_2_renut_gpu.cmake` says where drako3d, uam2rt and the console glslang are expected
+-   (`FF13_DRAKO3D_ROOT`, `FF13_DRAKO_GLSLANG`). `switch2/drako/drako3d.h`, `drako3d.hpp` and `uam2rt.h`
+-   are links to the installed headers in `../drako-prefix` (next to this repository): adjust them to your prefix. uam2 needs [`switch2/drako/uam2-raw-handles.patch`](../switch2/drako/uam2-raw-handles.patch)
+-   (below).
+-4. `switch2/tools/make-release.sh` builds, checks and packs the release zip (`dist/Gungnir-<version>.zip`).
+-
+-### The uam2 patch
+-
+-fnxf_xiii_2's shaders use bindless textures (`GL_ARB_bindless_texture`), which glslang does not accept for the
+-Switch 2. `switch2/drako/vulkan_glsl.hpp` rewrites them as arrays of raw texture handles in descriptor set 7, and
+-[`switch2/drako/uam2-raw-handles.patch`](../switch2/drako/uam2-raw-handles.patch) teaches uam2 (ouncebrew) to compile
+-those arrays. Apply it to uam2's sources before building uam2rt.
+-
+-### The drako3d patch
+-
+-[`switch2/drako/drako3d-queue-memory.patch`](../switch2/drako/drako3d-queue-memory.patch) fixes a crash of drako3d 0.5.1
+-that closed the game after some loads and cutscenes: with its command memory nearly full and everything already sent to
+-the GPU, the queue got no new memory and aborted (`DkResult_OutOfMemory`). Apply it to drako3d's sources before
+-building and installing it.
+-
+-## Credits
+-
+-- [fnxf_xiii_2](https://github.com/recomp-nx/fnxf_xiii_2) by recomp-nx: the Switch port this one is built on, its
+-  settings menu, language packs and shader lists, and everyone it thanks: [reNut](https://github.com/masterspike52/reNut),
+-  [renut_nx_ultimate_base](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base), XenosRecomp, plume, uam and
+-  Mesa, AMD FidelityFX Super Resolution
+-- [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk), itself derived from [Xenia](https://github.com/xenia-project/xenia)
+-- [ouncebrew](https://github.com/ouncebrew): kaiHEN, libounce (ounce-devkit), drako3d and uam2
+-- [deko3d](https://github.com/devkitPro/deko3d) by fincs, and [devkitPro](https://github.com/devkitPro) for devkitA64
+-- The CosmoFF group for the Polish fan translation (in fnxf_xiii_2's `lang/pl.zip`, with their permission)
+-- Gungnir (the Switch 2 port): RAMIEL, written with Claude
+-
+-Third-party code keeps its own licence in its folder; the full list is in [README.md](../README.md#third-party-code).
+-
+-## License
+-
+-GPL-3.0, as fnxf_xiii_2: see [LICENSE](../LICENSE).
+-
+-Final Fantasy XIII is © SQUARE ENIX. This is a fan project, not affiliated with or endorsed by SQUARE ENIX,
+-Microsoft or Nintendo.
+diff --git a/app/src/cpu/fnxf_xiii_2_half_rate.cpp b/app/src/cpu/fnxf_xiii_2_half_rate.cpp
+index 10973189e484d9319debe2806f6918b449ae2c01..dbf3d0eb7a9daf352328b8e89752018a74ad9f6c 100644
+--- a/app/src/cpu/fnxf_xiii_2_half_rate.cpp
++++ b/app/src/cpu/fnxf_xiii_2_half_rate.cpp
+@@ -132,7 +132,7 @@ REX_EXTERN(__imp__sub_82985780);
+ namespace {
+ inline uint32_t Load(const uint8_t *base, uint32_t ea) {
+   uint32_t v;
+-  std::memcpy(&v, base + ea, 4);
++  std::memcpy(&v, rex::memory::GuestPtr(base, ea), 4);
+   return __builtin_bswap32(v);
+ }
+ inline float LoadF(const uint8_t *base, uint32_t ea) { return std::bit_cast<float>(Load(base, ea)); }
+@@ -369,8 +369,8 @@ extern "C" REX_FUNC(sub_824C2C48) {
+       kept.store(0, std::memory_order_relaxed);
+       const uint32_t r1 = ctx.r1.u32, frame_at = r1 - 96;
+       const uint32_t back = __builtin_bswap32(r1), both = __builtin_bswap32(uint32_t(ticks + have));
+-      std::memcpy(base + frame_at, &back, 4);
+-      std::memcpy(base + frame_at + 80, &both, 4);
++      std::memcpy(rex::memory::GuestPtr(base, frame_at), &back, 4);
++      std::memcpy(rex::memory::GuestPtr(base, frame_at + 80), &both, 4);
+       ctx.r1.u64 = frame_at;
+       ctx.r5.u64 = frame_at + 80;
+       __imp__sub_824C2C48(ctx, base);
+@@ -490,8 +490,8 @@ extern "C" REX_FUNC(sub_824C2C48) {
+   p->ticks.store(0, std::memory_order_relaxed);
+   const uint32_t r1 = ctx.r1.u32, frame_at = r1 - 96;
+   const uint32_t back = __builtin_bswap32(r1), both = __builtin_bswap32(uint32_t(ticks + kept));
+-  std::memcpy(base + frame_at, &back, 4);
+-  std::memcpy(base + frame_at + 80, &both, 4);
++  std::memcpy(rex::memory::GuestPtr(base, frame_at), &back, 4);
++  std::memcpy(rex::memory::GuestPtr(base, frame_at + 80), &both, 4);
+   ctx.r1.u64 = frame_at;
+   ctx.r5.u64 = frame_at + 80;
+   __imp__sub_824C2C48(ctx, base);
+@@ -578,7 +578,7 @@ extern "C" REX_FUNC(sub_82986838) {
+         h = h * 0x9E3779B97F4A7C15ull + node;
+         for (uint32_t o = 48; o < 112; o += 8) {
+           uint64_t w;
+-          std::memcpy(&w, base + node + o, 8);
++          std::memcpy(&w, rex::memory::GuestPtr(base, node + o), 8);
+           h = (h ^ w) * 0x9E3779B97F4A7C15ull;
+         }
+       }
+@@ -608,12 +608,12 @@ extern "C" REX_FUNC(sub_82986838) {
+       continue;
+     }
+     if (to != at)
+-      std::memcpy(base + to, base + at, 4);
++      std::memcpy(rex::memory::GuestPtr(base, to), rex::memory::GuestPtr(base, at), 4);
+     to += 4;
+   }
+   if (to != end) {
+     const uint32_t be = __builtin_bswap32(to);
+-    std::memcpy(base + list + 4, &be, 4);
++    std::memcpy(rex::memory::GuestPtr(base, list + 4), &be, 4);
+   }
+ }
+ 
+@@ -661,7 +661,7 @@ extern "C" bool FnxfXiii2SkipNodeDraw(const unsigned char *base, unsigned node)
+     if (node >= 0x10000u && node < 0xE0000000u)
+       for (uint32_t at = 48; at < 112; at += 8) {
+         uint64_t w;
+-        std::memcpy(&w, base + node + at, 8);
++        std::memcpy(&w, rex::memory::GuestPtr(base, node + at), 8);
+         h = (h ^ w) * 0x9E3779B97F4A7C15ull;
+       }
+     g_loop_hash[l] = h;
+@@ -883,7 +883,7 @@ extern "C" REX_FUNC(sub_82985780) {
+     uint64_t v = 0x1234567ull + scene;
+     for (uint32_t at = 64; at < 128; at += 8) {
+       uint64_t w;
+-      std::memcpy(&w, base + scene + at, 8);
++      std::memcpy(&w, rex::memory::GuestPtr(base, scene + at), 8);
+       v = (v ^ w) * 0x9E3779B97F4A7C15ull;
+     }
+     g_loop_view[l] = v | 1;
+diff --git a/app/src/cpu/fnxf_xiii_2_job_diag.cpp b/app/src/cpu/fnxf_xiii_2_job_diag.cpp
+index f93452e458582e3c06f0593be0e2fd87676981e7..507cf601e98c9d48151aca1b1a2f86f29115a10b 100644
+--- a/app/src/cpu/fnxf_xiii_2_job_diag.cpp
++++ b/app/src/cpu/fnxf_xiii_2_job_diag.cpp
+@@ -226,11 +226,11 @@ extern "C" REX_FUNC(sub_82886250) {
+   const uint32_t node = ctx.r3.u32;
+   if (node) {
+     row.jobs.fetch_add(1, std::memory_order_relaxed);
+-    const uint32_t w8 = __builtin_bswap32(*reinterpret_cast<const uint32_t *>(base + node + 8));
++    const uint32_t w8 = __builtin_bswap32(*reinterpret_cast<const uint32_t *>(rex::memory::GuestPtr(base, node + 8)));
+     // fnxf_xiii_2 (2026-11-18): FF XIII-2's node (sub_8290FC60: r10 = [node+8], the thunk; r3 = [node+12], the object;
+     // r4 = node+16, the pointer pair itself): the job's function is the word at node+16. (FF XIII's node had a
+     // pointer to the pair at +12; read that way the "function" was the object's vtable: the R1 run's ids.)
+-    const uint32_t fn = __builtin_bswap32(*reinterpret_cast<const uint32_t *>(base + node + 16));
++    const uint32_t fn = __builtin_bswap32(*reinterpret_cast<const uint32_t *>(rex::memory::GuestPtr(base, node + 16)));
+     t.job_key = uint64_t(w8) << 32 | fn;
+     t.job_affine = own_list;
+     t.job_start = t1;
+diff --git a/app/src/cpu/fnxf_xiii_2_load_fade_fix.cpp b/app/src/cpu/fnxf_xiii_2_load_fade_fix.cpp
+index aed60eff86fb375157dca32ada469b4cbb7a609b..968103c6eab47b5de2bf2e4bd0ec6ee1a6bcfa7f 100644
+--- a/app/src/cpu/fnxf_xiii_2_load_fade_fix.cpp
++++ b/app/src/cpu/fnxf_xiii_2_load_fade_fix.cpp
+@@ -11,7 +11,6 @@
+ // came 0.5-1.7 s later (seen in two loads, the half-black field fading in). This shows black instead of those frames:
+ // after a save's load (main state STATE_LOAD_END), a DistanceCinema created during the event's end holds the present at
+ // black until the zone reaches STATE_FIELD_IDLE (3 s at most); the game runs as before.
+-#include <rex/crash_trace.h>
+ #include <rex/cvar.h>
+ #include <rex/hook.h>
+ #include <rex/logging.h>
+diff --git a/app/src/cpu/fnxf_xiii_2_menu_trim.cpp b/app/src/cpu/fnxf_xiii_2_menu_trim.cpp
+index 8450e26e9f68b29e7cb10adc5fd99d14b12b7654..40c875564057187b84c8918b1421ace27ca5b78e 100644
+--- a/app/src/cpu/fnxf_xiii_2_menu_trim.cpp
++++ b/app/src/cpu/fnxf_xiii_2_menu_trim.cpp
+@@ -28,7 +28,7 @@ REXCVAR_DEFINE_BOOL(fnxf_xiii_2_diag_script_calls, false, "Game/Diagnostics",
+ namespace {
+ inline uint32_t Load32(const uint8_t *base, uint32_t ea) {
+   uint32_t v;
+-  std::memcpy(&v, base + ea, 4);
++  std::memcpy(&v, rex::memory::GuestPtr(base, ea), 4);
+   return __builtin_bswap32(v);
+ }
+ bool GuestPointer(uint32_t ea) { return ea >= 0x40000000u && ea < 0xA0000000u; }
+@@ -38,7 +38,7 @@ bool ImagePointer(uint32_t ea) { return ea >= 0x82000000u && ea < 0x83000000u; }
+ std::string GuestString(const uint8_t *base, uint32_t ea) {
+   if (!GuestPointer(ea) && !ImagePointer(ea))
+     return "?";
+-  const char *s = reinterpret_cast<const char *>(base + ea);
++  const char *s = reinterpret_cast<const char *>(rex::memory::GuestPtr(base, ea));
+   return std::string(s, strnlen(s, 64));
+ }
+ 
+@@ -87,12 +87,12 @@ extern "C" REX_FUNC(sub_828261B0) {
+   const uint32_t method = ctx.r3.u32, cls = Load32(base, out);
+   if (!GuestPointer(cls) || !GuestPointer(method))
+     return;
+-  const uint32_t index = uint32_t(base[method + 2]) << 8 | base[method + 3];
+-  const uint32_t count = uint32_t(base[cls + 8]) << 8 | base[cls + 9];
++  const uint32_t index = uint32_t(*rex::memory::GuestPtr(base, method + 2)) << 8 | *rex::memory::GuestPtr(base, method + 3);
++  const uint32_t count = uint32_t(*rex::memory::GuestPtr(base, cls + 8)) << 8 | *rex::memory::GuestPtr(base, cls + 9);
+   std::string name = "?";
+   if (index < count) {
+     const uint32_t entry = Load32(base, cls + 0x18) + index * 16;
+-    if (GuestPointer(entry) && base[entry] == 1)
++    if (GuestPointer(entry) && *rex::memory::GuestPtr(base, entry) == 1)
+       name = GuestString(base, Load32(base, entry + 12));
+   }
+   const std::string line =
+@@ -133,7 +133,7 @@ extern "C" REX_FUNC(sub_826CAC20) {
+     if (n == 7) {
+       for (const uint32_t i : {2u, 4u}) {
+         const uint32_t be = __builtin_bswap32(Load32(base, entries[i] + 0xE4) | 2u);
+-        std::memcpy(base + entries[i] + 0xE4, &be, 4);
++        std::memcpy(rex::memory::GuestPtr(base, entries[i] + 0xE4), &be, 4);
+       }
+       static std::atomic<bool> logged{false};
+       if (!logged.exchange(true))
+@@ -164,7 +164,7 @@ extern "C" REX_FUNC(sub_82625AD0) {
+     return;
+   auto store = [&](uint32_t ea, uint32_t v) {
+     const uint32_t be = __builtin_bswap32(v);
+-    std::memcpy(base + ea, &be, 4);
++    std::memcpy(rex::memory::GuestPtr(base, ea), &be, 4);
+   };
+   uint32_t kept = 0;
+   for (uint32_t i = 0; i < count; ++i) {
+diff --git a/app/src/cpu/fnxf_xiii_2_native_apply_textures.h b/app/src/cpu/fnxf_xiii_2_native_apply_textures.h
+index fb7bfa55b5b3aa5e65e6d12e810bf60cf186a4a1..d03217f6a9911ff1e4dcbc768737a2a349df2236 100644
+--- a/app/src/cpu/fnxf_xiii_2_native_apply_textures.h
++++ b/app/src/cpu/fnxf_xiii_2_native_apply_textures.h
+@@ -20,6 +20,8 @@
+ // context, the memory and what the two callees were called with.
+ #pragma once
+ 
++#include <rex/system/xmemory.h>  // GuestPtr
++
+ #include <cstdint>
+ #include <cstring>
+ 
+@@ -27,7 +29,7 @@ namespace fnxf_xiii_2::native_apply_textures {
+ 
+ inline uint32_t Load32(const uint8_t *base, uint32_t ea) {
+   uint32_t v;
+-  std::memcpy(&v, base + ea, 4);
++  std::memcpy(&v, rex::memory::GuestPtr(base, ea), 4);
+   return __builtin_bswap32(v);
+ }
+ 
+@@ -42,7 +44,7 @@ void Apply(Ctx &ctx, uint8_t *base, SetTexture &&set_texture, Finish &&finish) {
+   ctx.lr = 0x8251B770;
+   const uint32_t frame = ctx.r1.u32 - 144;
+   const uint32_t back = __builtin_bswap32(ctx.r1.u32);
+-  std::memcpy(base + frame, &back, 4);  // stwu r1,-144(r1)
++  std::memcpy(rex::memory::GuestPtr(base, frame), &back, 4);  // stwu r1,-144(r1)
+   ctx.r1.u32 = frame;
+ 
+   const uint32_t object = ctx.r3.u32;
+@@ -110,17 +112,17 @@ struct Stats {
+ 
+ inline void Put32(uint8_t *base, uint32_t ea, uint32_t v) {
+   v = __builtin_bswap32(v);
+-  std::memcpy(base + ea, &v, 4);
++  std::memcpy(rex::memory::GuestPtr(base, ea), &v, 4);
+   base[ea >> 12] = 0;  // the store card
+ }
+ inline uint64_t Load64(const uint8_t *base, uint32_t ea) {
+   uint64_t v;
+-  std::memcpy(&v, base + ea, 8);
++  std::memcpy(&v, rex::memory::GuestPtr(base, ea), 8);
+   return __builtin_bswap64(v);
+ }
+ inline void Put64(uint8_t *base, uint32_t ea, uint64_t v) {
+   v = __builtin_bswap64(v);
+-  std::memcpy(base + ea, &v, 8);
++  std::memcpy(rex::memory::GuestPtr(base, ea), &v, 8);
+   base[ea >> 12] = 0;
+ }
+ 
+@@ -155,12 +157,12 @@ inline bool QuickStage(uint8_t *base, uint32_t device, uint32_t stage, uint32_t
+   if (old != texture) { Put32(base, slot, texture); ++stores; }
+   const uint32_t kind = flags >> 2;
+   const uint32_t per_stage = device + stage;
+-  if (base[per_stage + 12904] != uint8_t(kind)) {
+-    base[per_stage + 12904] = uint8_t(kind);
++  if (*rex::memory::GuestPtr(base, per_stage + 12904) != uint8_t(kind)) {
++    *rex::memory::GuestPtr(base, per_stage + 12904) = uint8_t(kind);
+     base[(per_stage + 12904) >> 12] = 0;
+     ++stores;
+   }
+-  if (kind != 0 && kind != base[uint32_t(per_stage + 12264)]) {
++  if (kind != 0 && kind != *rex::memory::GuestPtr(base, uint32_t(per_stage + 12264))) {
+     const uint64_t flagsword = Load64(base, device + 16);
+     if ((flagsword | 0x80000u) != flagsword) { Put64(base, device + 16, flagsword | 0x80000u); ++stores; }
+   }
+@@ -175,7 +177,7 @@ void ApplyChanged(Ctx &ctx, uint8_t *base, SetTexture &&set_texture, Finish &&fi
+   ctx.lr = 0x8251B770;
+   const uint32_t frame = ctx.r1.u32 - 144;
+   const uint32_t back = __builtin_bswap32(ctx.r1.u32);
+-  std::memcpy(base + frame, &back, 4);  // stwu r1,-144(r1)
++  std::memcpy(rex::memory::GuestPtr(base, frame), &back, 4);  // stwu r1,-144(r1)
+   ctx.r1.u32 = frame;
+ 
+   const uint32_t object = ctx.r3.u32;
+diff --git a/app/src/cpu/fnxf_xiii_2_native_bind_texture.h b/app/src/cpu/fnxf_xiii_2_native_bind_texture.h
+index d5d154e0ef3b138c4d6cd91877a48be7f2497564..12d10eb29159521646002d77b568e2ef4b088c66 100644
+--- a/app/src/cpu/fnxf_xiii_2_native_bind_texture.h
++++ b/app/src/cpu/fnxf_xiii_2_native_bind_texture.h
+@@ -37,6 +37,8 @@
+ // were). tools/native_bind_texture_test compares the whole context and the memory after each call.
+ #pragma once
+ 
++#include <rex/system/xmemory.h>  // GuestPtr
++
+ #include <cstdint>
+ #include <cstring>
+ 
+@@ -44,18 +46,18 @@ namespace fnxf_xiii_2::native_bind_texture {
+ 
+ inline uint32_t Load32(const uint8_t *base, uint32_t ea) {
+   uint32_t v;
+-  std::memcpy(&v, base + ea, 4);
++  std::memcpy(&v, rex::memory::GuestPtr(base, ea), 4);
+   return __builtin_bswap32(v);
+ }
+ inline uint64_t Load64(const uint8_t *base, uint32_t ea) {
+   uint64_t v;
+-  std::memcpy(&v, base + ea, 8);
++  std::memcpy(&v, rex::memory::GuestPtr(base, ea), 8);
+   return __builtin_bswap64(v);
+ }
+ inline void Card(uint8_t *base, uint32_t ea) { base[ea >> 12] = 0; }
+ inline void PlainStore32(uint8_t *base, uint32_t ea, uint32_t v) {
+   v = __builtin_bswap32(v);
+-  std::memcpy(base + ea, &v, 4);
++  std::memcpy(rex::memory::GuestPtr(base, ea), &v, 4);
+ }
+ inline void Store32(uint8_t *base, uint32_t ea, uint32_t v) {
+   PlainStore32(base, ea, v);
+@@ -63,7 +65,7 @@ inline void Store32(uint8_t *base, uint32_t ea, uint32_t v) {
+ }
+ inline void Store64(uint8_t *base, uint32_t ea, uint64_t v) {
+   v = __builtin_bswap64(v);
+-  std::memcpy(base + ea, &v, 8);
++  std::memcpy(rex::memory::GuestPtr(base, ea), &v, 8);
+   Card(base, ea);
+ }
+ 
+@@ -108,7 +110,7 @@ template <class Ctx, class MakeRoom> void Bind(Ctx &ctx, uint8_t *base, MakeRoom
+     ctx.r7.u64 = ctx.r8.u64 + ctx.r7.u64;
+     ctx.r3.u64 = ctx.r3.u64 + r30;
+     ctx.r10.u64 = ((ctx.r4.u32 | (ctx.r4.u64 << 32)) & 0xFFFFFFFFFFFFFC03ull) | (ctx.r10.u64 & 0x3FC);
+-    ctx.r8.u64 = base[ctx.r9.u32 + 12356];
++    ctx.r8.u64 = *rex::memory::GuestPtr(base, ctx.r9.u32 + 12356);
+     r25 = (uint32_t(r22) & 0x3FFC00u) | (r25 & 0xFFFFFFFFFFC003FFull);
+     ctx.r3.u64 = (uint32_t(r27) & 0x800u) | (ctx.r3.u64 & 0xFFFFFFFFFFFFF7FFull);
+     PlainStore32(base, s + 16, ctx.r10.u32);
+@@ -126,7 +128,7 @@ template <class Ctx, class MakeRoom> void Bind(Ctx &ctx, uint8_t *base, MakeRoom
+     }
+     ctx.r7.u64 = Load32(base, ctx.r5.u32 + 44);
+     ctx.r10.u64 = (uint32_t(ctx.r8.u32 << 2) & 0x3Cu) | (ctx.r10.u64 & 0xFFFFFFFFFFFFFFC3ull);
+-    ctx.r9.u64 = base[ctx.r9.u32 + 12382];
++    ctx.r9.u64 = *rex::memory::GuestPtr(base, ctx.r9.u32 + 12382);
+     ctx.r8.u64 = (ctx.r7.u32 >> 6) & 0xFu;
+     Store32(base, s + 16, ctx.r10.u32);
+     if (ctx.r8.u32 < ctx.r9.u32) ctx.r9.u64 = ctx.r8.u64;
+diff --git a/app/src/cpu/fnxf_xiii_2_native_biquad.cpp b/app/src/cpu/fnxf_xiii_2_native_biquad.cpp
+index 3745055d9829496c91c18a50ef57a1dc7abb8242..fb306bd0440c46924f6a5cb2acc323f9ab5d4603 100644
+--- a/app/src/cpu/fnxf_xiii_2_native_biquad.cpp
++++ b/app/src/cpu/fnxf_xiii_2_native_biquad.cpp
+@@ -79,14 +79,14 @@ extern "C" REX_FUNC(sub_82A34BB0) {
+   const auto r3 = ctx.r3, r4 = ctx.r4, r5 = ctx.r5, r6 = ctx.r6, r7 = ctx.r7, r8 = ctx.r8, r9 = ctx.r9, r10 = ctx.r10,
+              r11 = ctx.r11, r12 = ctx.r12;
+   sub_82B89340(ctx, base);
+-  const Coefficients k = LoadCoefficients(base + ctx.r3.u32);
++  const Coefficients k = LoadCoefficients(rex::memory::GuestPtr(base, ctx.r3.u32));
+   ctx.r3.u64 = call.effect;
+   sub_82B893B8(ctx, base);
+   ctx.r3 = r3; ctx.r4 = r4; ctx.r5 = r5; ctx.r6 = r6; ctx.r7 = r7; ctx.r8 = r8; ctx.r9 = r9; ctx.r10 = r10;
+   ctx.r11 = r11; ctx.r12 = r12;
+   thread_local std::vector<uint8_t> state, in, out;
+-  state.assign(base + call.state_ea, base + call.state_ea + call.state_bytes);
+-  in.assign(base + call.in_ea, base + call.in_ea + call.bytes);
++  state.assign(rex::memory::GuestPtr(base, call.state_ea), rex::memory::GuestPtr(base, call.state_ea + call.state_bytes));
++  in.assign(rex::memory::GuestPtr(base, call.in_ea), rex::memory::GuestPtr(base, call.in_ea + call.bytes));
+   if (!call.in_place)
+     out.assign(size_t(call.bytes), 0);
+   __imp__sub_82A34BB0(ctx, base);
+@@ -94,9 +94,9 @@ extern "C" REX_FUNC(sub_82A34BB0) {
+   Filter(state.data(), in.data(), mine, call.frames, call.channels, k);
+   uint64_t differ = 0;
+   for (uint64_t i = 0; i < call.bytes; i += 4)
+-    differ += std::memcmp(mine + i, base + call.out_ea + i, 4) != 0;
++    differ += std::memcmp(mine + i, rex::memory::GuestPtr(base, call.out_ea + i), 4) != 0;
+   for (uint64_t i = 0; i < call.state_bytes; i += 4)
+-    differ += std::memcmp(state.data() + i, base + call.state_ea + i, 4) != 0;
++    differ += std::memcmp(state.data() + i, rex::memory::GuestPtr(base, call.state_ea + i), 4) != 0;
+   g_samples.fetch_add(call.bytes / 4, std::memory_order_relaxed);
+   g_differ.fetch_add(differ, std::memory_order_relaxed);
+   if (call.in_place)
+diff --git a/app/src/cpu/fnxf_xiii_2_native_biquad.h b/app/src/cpu/fnxf_xiii_2_native_biquad.h
+index 1494e5c3bc9ad75b1c27bf47bcc57327db3e5b00..f1e4bec135e9da25257dc0a81d061fffa420e3e0 100644
+--- a/app/src/cpu/fnxf_xiii_2_native_biquad.h
++++ b/app/src/cpu/fnxf_xiii_2_native_biquad.h
+@@ -24,6 +24,8 @@
+ // generated code's stores do.
+ #pragma once
+ 
++#include <rex/system/xmemory.h>  // GuestPtr
++
+ #include <cstddef>
+ #include <cstdint>
+ #include <cstring>
+@@ -202,13 +204,13 @@ template <class Ctx> Call Decode(const Ctx &ctx, const uint8_t *base) {
+   c.effect = ctx.r3.u32;
+   c.input = ctx.r5.u32;
+   c.output = ctx.r7.u32;
+-  c.enabled_path = LoadU(base + c.input + 4) == 1 && ctx.r8.s32 != 0;
++  c.enabled_path = LoadU(rex::memory::GuestPtr(base, c.input + 4)) == 1 && ctx.r8.s32 != 0;
+   if (!c.enabled_path)
+     return c;
+-  c.out_ea = LoadU(base + c.output);
+-  c.in_ea = LoadU(base + c.input);
+-  c.channels = (uint32_t(base[c.effect + 194]) << 8) | base[c.effect + 195];
+-  c.frames = int32_t(LoadU(base + c.input + 8));
++  c.out_ea = LoadU(rex::memory::GuestPtr(base, c.output));
++  c.in_ea = LoadU(rex::memory::GuestPtr(base, c.input));
++  c.channels = (uint32_t(*rex::memory::GuestPtr(base, c.effect + 194)) << 8) | *rex::memory::GuestPtr(base, c.effect + 195);
++  c.frames = int32_t(LoadU(rex::memory::GuestPtr(base, c.input + 8)));
+   c.state_ea = c.effect + 64;
+   c.bytes = c.frames > 0 ? uint64_t(c.frames) * c.channels * 4 : 0;
+   c.state_bytes = uint64_t(c.channels) * 16;
+@@ -228,22 +230,22 @@ template <class Ctx, class Acquire, class Release>
+ void Run(Ctx &ctx, uint8_t *base, const Call &c, Acquire &&acquire, Release &&release, bool fast = false) {
+   // The function's frame (stwu r1,-144(r1)), for the two calls.
+   const uint32_t caller_r1 = ctx.r1.u32;
+-  StoreU(base + caller_r1 - 144, caller_r1);
++  StoreU(rex::memory::GuestPtr(base, caller_r1 - 144), caller_r1);
+   ctx.r1.u64 = caller_r1 - 144;
+   acquire(ctx, base);  // r3 is still the effect
+-  const Coefficients k = LoadCoefficients(base + ctx.r3.u32);
++  const Coefficients k = LoadCoefficients(rex::memory::GuestPtr(base, ctx.r3.u32));
+   if (fast && !c.in_place)
+-    FilterFast(base + c.state_ea, base + c.in_ea, base + c.out_ea, c.frames, c.channels, k);
++    FilterFast(rex::memory::GuestPtr(base, c.state_ea), rex::memory::GuestPtr(base, c.in_ea), rex::memory::GuestPtr(base, c.out_ea), c.frames, c.channels, k);
+   else
+-    Filter(base + c.state_ea, base + c.in_ea, base + c.out_ea, c.frames, c.channels, k);
++    Filter(rex::memory::GuestPtr(base, c.state_ea), rex::memory::GuestPtr(base, c.in_ea), rex::memory::GuestPtr(base, c.out_ea), c.frames, c.channels, k);
+   if (c.frames > 0) {
+     MarkCards(base, c.out_ea, c.bytes);
+     MarkCards(base, c.state_ea, c.state_bytes);
+   }
+   ctx.r3.u64 = c.effect;
+   release(ctx, base);
+-  StoreU(base + c.output + 8, LoadU(base + c.input + 8));
+-  StoreU(base + c.output + 4, LoadU(base + c.input + 4));
++  StoreU(rex::memory::GuestPtr(base, c.output + 8), LoadU(rex::memory::GuestPtr(base, c.input + 8)));
++  StoreU(rex::memory::GuestPtr(base, c.output + 4), LoadU(rex::memory::GuestPtr(base, c.input + 4)));
+   base[(c.output + 4) >> 12] = 0;  // the game's code marks the card of the second store only
+   ctx.r1.u64 = caller_r1;
+ }
+diff --git a/app/src/cpu/fnxf_xiii_2_native_sampler_apply.h b/app/src/cpu/fnxf_xiii_2_native_sampler_apply.h
+index f2e60b9ff5e5228321e6159d0b19a9e9de14ec3c..970c575db6824fc2289d47096ae4c48fdcf8cffa 100644
+--- a/app/src/cpu/fnxf_xiii_2_native_sampler_apply.h
++++ b/app/src/cpu/fnxf_xiii_2_native_sampler_apply.h
+@@ -26,6 +26,8 @@
+ // whole context and the memory after each call.
+ #pragma once
+ 
++#include <rex/system/xmemory.h>  // GuestPtr
++
+ #include <bit>
+ #include <cstdint>
+ #include <cstring>
+@@ -34,21 +36,21 @@ namespace fnxf_xiii_2::native_sampler_apply {
+ 
+ inline uint32_t Load32(const uint8_t *base, uint32_t ea) {
+   uint32_t v;
+-  std::memcpy(&v, base + ea, 4);
++  std::memcpy(&v, rex::memory::GuestPtr(base, ea), 4);
+   return __builtin_bswap32(v);
+ }
+ inline uint64_t Load64(const uint8_t *base, uint32_t ea) {
+   uint64_t v;
+-  std::memcpy(&v, base + ea, 8);
++  std::memcpy(&v, rex::memory::GuestPtr(base, ea), 8);
+   return __builtin_bswap64(v);
+ }
+ inline void StackStore32(uint8_t *base, uint32_t ea, uint32_t v) {
+   v = __builtin_bswap32(v);
+-  std::memcpy(base + ea, &v, 4);
++  std::memcpy(rex::memory::GuestPtr(base, ea), &v, 4);
+ }
+ inline void StackStore64(uint8_t *base, uint32_t ea, uint64_t v) {
+   v = __builtin_bswap64(v);
+-  std::memcpy(base + ea, &v, 8);
++  std::memcpy(rex::memory::GuestPtr(base, ea), &v, 8);
+ }
+ inline void Store32(uint8_t *base, uint32_t ea, uint32_t v) {
+   StackStore32(base, ea, v);
+@@ -82,7 +84,7 @@ void Apply(Ctx &ctx, uint8_t *base, SetU &&set_u, SetV &&set_v, SetBias &&set_bi
+   const int64_t r27 = int64_t(-2113470464) + -28864;  // 0x82068F40
+   uint64_t r28 = ctx.r6.u64;
+   const uint64_t r31 = ctx.r3.u64;
+-  ctx.r6.u64 = base[uint32_t(ctx.r8.u32 + ctx.r7.u32)];
++  ctx.r6.u64 = *rex::memory::GuestPtr(base, uint32_t(ctx.r8.u32 + ctx.r7.u32));
+   uint64_t r29 = ctx.r5.u64;
+   const uint32_t r30 = uint32_t(int64_t(-2098593792) + -23520);  // 0x82E9A420
+   ctx.r3.u64 = Load32(base, r30);
+diff --git a/app/src/cpu/fnxf_xiii_2_native_settexture.h b/app/src/cpu/fnxf_xiii_2_native_settexture.h
+index 083f3e1745c922368501f701ba1a9fb9c9e158dd..b267937b8606d2abf849c1f438d026033f042950 100644
+--- a/app/src/cpu/fnxf_xiii_2_native_settexture.h
++++ b/app/src/cpu/fnxf_xiii_2_native_settexture.h
+@@ -35,6 +35,8 @@
+ // compares the whole context and the memory after each call.
+ #pragma once
+ 
++#include <rex/system/xmemory.h>  // GuestPtr
++
+ #include <cstdint>
+ #include <cstring>
+ 
+@@ -42,18 +44,18 @@ namespace fnxf_xiii_2::native_settexture {
+ 
+ inline uint32_t Load32(const uint8_t *base, uint32_t ea) {
+   uint32_t v;
+-  std::memcpy(&v, base + ea, 4);
++  std::memcpy(&v, rex::memory::GuestPtr(base, ea), 4);
+   return __builtin_bswap32(v);
+ }
+ inline uint64_t Load64(const uint8_t *base, uint32_t ea) {
+   uint64_t v;
+-  std::memcpy(&v, base + ea, 8);
++  std::memcpy(&v, rex::memory::GuestPtr(base, ea), 8);
+   return __builtin_bswap64(v);
+ }
+ // Stack stores are plain; every other store marks its page's card (the byte at base + (ea >> 12)).
+ inline void StackStore32(uint8_t *base, uint32_t ea, uint32_t v) {
+   v = __builtin_bswap32(v);
+-  std::memcpy(base + ea, &v, 4);
++  std::memcpy(rex::memory::GuestPtr(base, ea), &v, 4);
+ }
+ inline void Store32(uint8_t *base, uint32_t ea, uint32_t v) {
+   StackStore32(base, ea, v);
+@@ -61,11 +63,11 @@ inline void Store32(uint8_t *base, uint32_t ea, uint32_t v) {
+ }
+ inline void Store64(uint8_t *base, uint32_t ea, uint64_t v) {
+   v = __builtin_bswap64(v);
+-  std::memcpy(base + ea, &v, 8);
++  std::memcpy(rex::memory::GuestPtr(base, ea), &v, 8);
+   base[ea >> 12] = 0;
+ }
+ inline void Store8(uint8_t *base, uint32_t ea, uint8_t v) {
+-  base[ea] = v;
++  *rex::memory::GuestPtr(base, ea) = v;
+   base[ea >> 12] = 0;
+ }
+ 
+@@ -129,7 +131,7 @@ template <class Ctx, class MakeRoom> void SetTexture(Ctx &ctx, uint8_t *base, Ma
+   ctx.r10.u64 = kind;
+   const uint32_t per_stage = device + stage;  // the recompiled code adds in 64 bits and uses the low 32
+   Store8(base, per_stage + 12904, uint8_t(kind));
+-  if (kind != 0 && kind != base[uint32_t(per_stage + 12264)])
++  if (kind != 0 && kind != *rex::memory::GuestPtr(base, uint32_t(per_stage + 12264)))
+     Store64(base, device + 16, Load64(base, device + 16) | 0x80000u);
+   ctx.r1.s64 = ctx.r1.s64 + 144;
+ }
+diff --git a/app/src/cpu/fnxf_xiii_2_native_slot_search.cpp b/app/src/cpu/fnxf_xiii_2_native_slot_search.cpp
+index 62f375fadc94b8912699c44f1a4180c763cb9d62..9adac987b17600b53be45cace3a4dcaae315e746 100644
+--- a/app/src/cpu/fnxf_xiii_2_native_slot_search.cpp
++++ b/app/src/cpu/fnxf_xiii_2_native_slot_search.cpp
+@@ -21,7 +21,7 @@ REX_EXTERN(__imp__sub_826AE278);
+ 
+ namespace {
+ inline uint32_t Load(const uint8_t *base, uint32_t address) {
+-  return __builtin_bswap32(*reinterpret_cast<const uint32_t *>(base + address));
++  return __builtin_bswap32(*reinterpret_cast<const uint32_t *>(rex::memory::GuestPtr(base, address)));
+ }
+ }  // namespace
+ 
+diff --git a/app/src/cpu/fnxf_xiii_2_native_vector.h b/app/src/cpu/fnxf_xiii_2_native_vector.h
+index 042911e1e987d8bdd663c1805eae18be2038c383..f5bf0621f303d2f4a17b21e77a10417456a76d06 100644
+--- a/app/src/cpu/fnxf_xiii_2_native_vector.h
++++ b/app/src/cpu/fnxf_xiii_2_native_vector.h
+@@ -20,6 +20,8 @@
+ // caller may read them after a call (the ABI), as with the CRT hooks.
+ #pragma once
+ 
++#include <rex/system/xmemory.h>  // GuestPtr
++
+ #include <cstdint>
+ #include <cstring>
+ 
+diff --git a/app/src/cpu/fnxf_xiii_2_object_diag.cpp b/app/src/cpu/fnxf_xiii_2_object_diag.cpp
+index bd01bb406b04bf0aa44d831a6af26c4b340255bf..bc1fd04c7075d77c1ca033c2defb46dde2e75c1b 100644
+--- a/app/src/cpu/fnxf_xiii_2_object_diag.cpp
++++ b/app/src/cpu/fnxf_xiii_2_object_diag.cpp
+@@ -137,7 +137,7 @@ void MaybeReport(int64_t now) {
+ }
+ 
+ template <class Call> void Timed(uint32_t kind, uint32_t object, const uint8_t *base, Call &&call) {
+-  const uint32_t node = __builtin_bswap32(*reinterpret_cast<const uint32_t *>(base + object + 184));
++  const uint32_t node = __builtin_bswap32(*reinterpret_cast<const uint32_t *>(rex::memory::GuestPtr(base, object + 184)));
+   bool drawn = false;
+   if (node >= 0x10000u && node < 0xE0000000u) {
+     if (const Slot *s = Find(node, false))
+diff --git a/app/src/cpu/fnxf_xiii_2_render_resolution.cpp b/app/src/cpu/fnxf_xiii_2_render_resolution.cpp
+index 61d7b522a97ea7e0cc0b58ec81bb6ea988be30cf..b86745769a3dc62c456b4af841d10147a48c95cd 100644
+--- a/app/src/cpu/fnxf_xiii_2_render_resolution.cpp
++++ b/app/src/cpu/fnxf_xiii_2_render_resolution.cpp
+@@ -66,10 +66,10 @@ REX_EXTERN(__imp__sub_82913BA8);
+ 
+ namespace {
+ uint32_t LoadParam(const uint8_t *base, uint32_t ea) {
+-  return __builtin_bswap32(*reinterpret_cast<const uint32_t *>(base + ea));
++  return __builtin_bswap32(*reinterpret_cast<const uint32_t *>(rex::memory::GuestPtr(base, ea)));
+ }
+ void StoreParam(uint8_t *base, uint32_t ea, uint32_t v) {
+-  *reinterpret_cast<uint32_t *>(base + ea) = __builtin_bswap32(v);
++  *reinterpret_cast<uint32_t *>(rex::memory::GuestPtr(base, ea)) = __builtin_bswap32(v);
+ }
+ }  // namespace
+ 
+@@ -229,7 +229,7 @@ extern "C" REX_FUNC(sub_82AFD338) {
+         const uint64_t eh = pass == 0 ? uint64_t(h) * sh / oh : uint64_t(h) * oh / sh;
+         for (uint32_t at = b; at && at < e && at - b < 8 * 256; at += 8) {
+           const uint32_t obj = LoadParam(base, at);
+-          if (!obj || base[at + 4] || LoadParam(base, obj + 32) != fmt || ms_of(obj) != ms)
++          if (!obj || *rex::memory::GuestPtr(base, at + 4) || LoadParam(base, obj + 32) != fmt || ms_of(obj) != ms)
+             continue;
+           if (near(LoadParam(base, obj + 16), uint32_t(ew)) && near(LoadParam(base, obj + 20), uint32_t(eh))) {
+             found = obj;
+@@ -239,7 +239,7 @@ extern "C" REX_FUNC(sub_82AFD338) {
+         }
+       }
+       if (found) {
+-        base[at_found + 4] = 1;
++        *rex::memory::GuestPtr(base, at_found + 4) = 1;
+         ctx.r3.u64 = found;
+         static uint32_t logged = 0;
+         if (logged++ < 24)
+@@ -269,7 +269,7 @@ extern "C" REX_FUNC(sub_82AFD338) {
+   const uint32_t b = LoadParam(base, list), e = LoadParam(base, list + 4);
+   for (uint32_t at = b; at && at < e && at - b < 8 * 64; at += 8) {
+     const uint32_t obj = LoadParam(base, at);
+-    const uint8_t used = base[at + 4];
++    const uint8_t used = *rex::memory::GuestPtr(base, at + 4);
+     if (!obj)
+       continue;
+     REXLOG_INFO("[targets]   {:08X} {}x{} format {} flags {:08X}{}", obj, LoadParam(base, obj + 16),
+diff --git a/app/src/cpu/fnxf_xiii_2_rw_jobs.cpp b/app/src/cpu/fnxf_xiii_2_rw_jobs.cpp
+index 95b145ad0a971d89acc661a1ff7c3dbca34675aa..ee3431aa2acaee7a0a611ec1444aa22ba96f3a0d 100644
+--- a/app/src/cpu/fnxf_xiii_2_rw_jobs.cpp
++++ b/app/src/cpu/fnxf_xiii_2_rw_jobs.cpp
+@@ -93,7 +93,7 @@ std::string Name(const Segment &s, uint32_t index) {
+ }
+ 
+ void Report(const uint8_t *base) {
+-  const uint32_t device = __builtin_bswap32(*reinterpret_cast<const uint32_t *>(base + 0x82E9A420u));
++  const uint32_t device = __builtin_bswap32(*reinterpret_cast<const uint32_t *>(rex::memory::GuestPtr(base, 0x82E9A420u)));
+   const uint32_t n = uint32_t(g_segments.size());
+   struct Pair {
+     uint32_t write_read[4] = {}, write_write[4] = {}, read_write[4] = {};
+diff --git a/app/src/cpu/fnxf_xiii_2_rw_log.cpp b/app/src/cpu/fnxf_xiii_2_rw_log.cpp
+index 0e2e10dca2e51c9d70d0ecd507c4d86876e53390..672300574c13dd91ea8433a2a3e2edd3ff712f89 100644
+--- a/app/src/cpu/fnxf_xiii_2_rw_log.cpp
++++ b/app/src/cpu/fnxf_xiii_2_rw_log.cpp
+@@ -158,7 +158,7 @@ extern "C" REX_FUNC(sub_82985780) {
+   g_dependent.assign(256, 0);
+   g_reads = g_writes = 0;
+   g_scene = ctx.r3.u32;
+-  g_context = __builtin_bswap32(*reinterpret_cast<const uint32_t *>(base + g_scene));
++  g_context = __builtin_bswap32(*reinterpret_cast<const uint32_t *>(rex::memory::GuestPtr(base, g_scene)));
+   g_stack_hi = ctx.r1.u32 + 0x2000;
+   g_stack_lo = ctx.r1.u32 - 0x100000;
+   t_logging = true;
+@@ -192,7 +192,7 @@ extern "C" REX_FUNC(sub_82985780) {
+               elsewhere, g_scene, g_context, g_overflow ? " (TABLE FULL)" : "");
+   // By region: the D3D device ([0x82E9A420], 16 KB), the game's state caches beside that pointer (0x82E9A000-
+   // 0x82EC0000), its other globals (the image, 0x82000000-0x83000000), the context, everything else (the heap).
+-  const uint32_t device = __builtin_bswap32(*reinterpret_cast<const uint32_t *>(base + 0x82E9A420u));
++  const uint32_t device = __builtin_bswap32(*reinterpret_cast<const uint32_t *>(rex::memory::GuestPtr(base, 0x82E9A420u)));
+   struct Region { const char *name; uint32_t lines = 0; uint64_t reads = 0, writes = 0; } regions[5] = {
+       {"D3D device"}, {"state caches 82E9A000-82EC0000"}, {"other globals"}, {"context"}, {"heap"}};
+   std::string heap_text, global_text;
+diff --git a/app/src/cpu/fnxf_xiii_2_switch_texts.cpp b/app/src/cpu/fnxf_xiii_2_switch_texts.cpp
+index 114ebaa7b5efdd024023f3a44d6f83196b996092..7de92008575da55c6e278cd1a2e80af434a9052d 100644
+--- a/app/src/cpu/fnxf_xiii_2_switch_texts.cpp
++++ b/app/src/cpu/fnxf_xiii_2_switch_texts.cpp
+@@ -70,10 +70,10 @@ extern "C" REX_FUNC(sub_825B9848) {
+   size_t length = 0;
+   uint32_t at = 0;
+   for (const uint32_t off : kOffsets) {
+-    const uint32_t text = __builtin_bswap32(*reinterpret_cast<const uint32_t *>(base + object + off));
++    const uint32_t text = __builtin_bswap32(*reinterpret_cast<const uint32_t *>(rex::memory::GuestPtr(base, object + off)));
+     if (!text || text >= 0xF0000000u)
+       continue;
+-    char *q = reinterpret_cast<char *>(base + text);
++    char *q = reinterpret_cast<char *>(rex::memory::GuestPtr(base, text));
+     const size_t n = strnlen(q, 64);
+     // fnxf_xiii_2 (2026-11-18): "Xbox", not "Xbox 360": a pack's text may decline it (Polish "Dysk twardy Xboxa 360")
+     if (n == 64 || std::string_view(q, n).find("Xbox") == std::string_view::npos)
+diff --git a/app/src/cpu/fnxf_xiii_2_texts.cpp b/app/src/cpu/fnxf_xiii_2_texts.cpp
+index a8812a8f59e49eb97d3f3bf1ad83d55662ce497d..9f13cf5b35c3e8351eb2bdbe10cd030593769679 100644
+--- a/app/src/cpu/fnxf_xiii_2_texts.cpp
++++ b/app/src/cpu/fnxf_xiii_2_texts.cpp
+@@ -216,7 +216,7 @@ void TextsInit() {
+ 
+ extern "C" REX_FUNC(sub_825BAED0) {
+   const uint32_t node = ctx.r3.u32, index = ctx.r4.u32, buffer = ctx.r5.u32, size = ctx.r6.u32;
+-  auto load32 = [&](uint32_t ea) { return __builtin_bswap32(*reinterpret_cast<const uint32_t *>(base + ea)); };
++  auto load32 = [&](uint32_t ea) { return __builtin_bswap32(*reinterpret_cast<const uint32_t *>(rex::memory::GuestPtr(base, ea))); };
+   const uint32_t keys = load32(node + 44);
+   const uint32_t key = keys ? load32(keys + 4 * index) : 0;
+   if (fnxf_xiii_2::g_active.load(std::memory_order_acquire)) {
+@@ -239,15 +239,15 @@ extern "C" REX_FUNC(sub_825BAED0) {
+       if (buffer && REXCVAR_GET(log_diagnostics)) {
+         // fnxf_xiii_2 (2026-11-01): a text the pack has no text for: its key and the game's own text, once a key.
+         __imp__sub_825BAED0(ctx, base);
+-        const std::string name(reinterpret_cast<const char *>(base + key));
+-        const char *own = reinterpret_cast<const char *>(base + buffer);
++        const std::string name(reinterpret_cast<const char *>(rex::memory::GuestPtr(base, key)));
++        const char *own = reinterpret_cast<const char *>(rex::memory::GuestPtr(base, buffer));
+         static std::mutex m;
+         static std::unordered_set<std::string> seen;
+         std::lock_guard lock(m);
+         if (seen.insert(name).second)
+           REXLOG_INFO("[texts] not in the pack: ${} = {}", name, std::string(own, strnlen(own, std::min<uint32_t>(size, 200))));
+         const uint32_t length = ctx.r3.u32;
+-        fnxf_xiii_2::EditOwnText(name.c_str(), base + buffer, std::min(length, size));
++        fnxf_xiii_2::EditOwnText(name.c_str(), rex::memory::GuestPtr(base, buffer), std::min(length, size));
+         return;
+       }
+     }
+@@ -255,5 +255,5 @@ extern "C" REX_FUNC(sub_825BAED0) {
+   __imp__sub_825BAED0(ctx, base);
+   // fnxf_xiii_2 (2026-11-18): a game's own text edited (EditOwnText), when it is written into the caller's buffer.
+   if (key && buffer)
+-    fnxf_xiii_2::EditOwnText(reinterpret_cast<const char *>(base + key), base + buffer, std::min(ctx.r3.u32, size));
++    fnxf_xiii_2::EditOwnText(reinterpret_cast<const char *>(rex::memory::GuestPtr(base, key)), rex::memory::GuestPtr(base, buffer), std::min(ctx.r3.u32, size));
+ }
+diff --git a/app/src/cpu/fnxf_xiii_2_wdb_diag.cpp b/app/src/cpu/fnxf_xiii_2_wdb_diag.cpp
+index 546e7af77678204c3c4b8712971e75723780e0cc..6d6f2836de5d67d48d3d53a88674c146bd82476d 100644
+--- a/app/src/cpu/fnxf_xiii_2_wdb_diag.cpp
++++ b/app/src/cpu/fnxf_xiii_2_wdb_diag.cpp
+@@ -20,12 +20,12 @@ REX_EXTERN(__imp__sub_824E8718);
+ 
+ namespace {
+ uint32_t Be32(const uint8_t *base, uint32_t ea) {
+-  return __builtin_bswap32(*reinterpret_cast<const uint32_t *>(base + ea));
++  return __builtin_bswap32(*reinterpret_cast<const uint32_t *>(rex::memory::GuestPtr(base, ea)));
+ }
+ std::string Name(const uint8_t *base, uint32_t ea) {
+   std::string s;
+   for (int i = 0; i < 16 && ea; ++i) {
+-    const char c = char(base[ea + i]);
++    const char c = char(*rex::memory::GuestPtr(base, ea + i));
+     if (!c)
+       break;
+     s += (c >= 32 && c < 127) ? c : '?';
+@@ -84,7 +84,7 @@ extern "C" REX_FUNC(sub_82251758) {
+     return;
+   std::string hex;
+   for (int i = 0; i < 16; ++i)
+-    hex += fmt::format("{:02X}", base[key + i]);
++    hex += fmt::format("{:02X}", *rex::memory::GuestPtr(base, key + i));
+   const uint32_t count = Be32(base, table + 4);
+   std::string names;
+   for (uint32_t i = 0; i < count && i < 4; ++i)
+diff --git a/app/src/cpu/fnxf_xiii_2_worker_spin.cpp b/app/src/cpu/fnxf_xiii_2_worker_spin.cpp
+index 0667e1701d49acb025236e473b7eed5be16539a9..6cde946308826cb033c20f243e647dd30903a775 100644
+--- a/app/src/cpu/fnxf_xiii_2_worker_spin.cpp
++++ b/app/src/cpu/fnxf_xiii_2_worker_spin.cpp
+@@ -47,10 +47,10 @@ extern "C" void rex_spin_hint();
+ 
+ namespace {
+ inline uint32_t Load(const uint8_t *base, uint32_t address) {
+-  return __builtin_bswap32(*reinterpret_cast<const uint32_t *>(base + address));
++  return __builtin_bswap32(*reinterpret_cast<const uint32_t *>(rex::memory::GuestPtr(base, address)));
+ }
+ inline void Store(uint8_t *base, uint32_t address, uint32_t value) {
+-  *reinterpret_cast<uint32_t *>(base + address) = __builtin_bswap32(value);
++  *reinterpret_cast<uint32_t *>(rex::memory::GuestPtr(base, address)) = __builtin_bswap32(value);
+ }
+ int SpinUs() {
+   const int ab = g_fnxf_xiii_2_worker_spin_ab_us.load(std::memory_order_relaxed);
+@@ -74,7 +74,7 @@ extern "C" REX_FUNC(sub_82886700) {
+   Store(base, caller_r1 - 160, caller_r1);
+   ctx.r1.u64 = caller_r1 - 160;
+ 
+-  uint32_t *const busy = reinterpret_cast<uint32_t *>(base + scheduler + 28);  // a big-endian word
++  uint32_t *const busy = reinterpret_cast<uint32_t *>(rex::memory::GuestPtr(base, scheduler + 28));  // a big-endian word
+   const uint32_t bit = __builtin_bswap32(1u << (index & 31));
+   const auto wait = [&] {
+     ctx.r3.u64 = Load(base, Load(base, scheduler + 16) + index * 40 + 32);
+diff --git a/app/src/fnxf_xiii_2_app.h b/app/src/fnxf_xiii_2_app.h
+index d2be1a33ce2a4159386bce02fe30b203d8fe0ad1..0a926b97c1c64c41b141c3d81fbf2443741f15a4 100644
+--- a/app/src/fnxf_xiii_2_app.h
++++ b/app/src/fnxf_xiii_2_app.h
+@@ -18,6 +18,9 @@
+ 
+ #include <rex/cvar.h>
+ #include <rex/logging.h>  // fnxf_xiii_2 (2026-12-01): the common pool's line
++#if defined(__SWITCH2__)
++extern "C" void RexSwitchStartCrashTest(void);
++#endif
+ REXCVAR_DECLARE(bool, log_diagnostics);  // fnxf_xiii_2 (2026-10-26): sdk/src/system/xobject.cpp
+ REXCVAR_DECLARE(std::string, content_alternate_roots);  // fnxf_xiii_2 (2026-11-10): sdk/src/system/xam/content_manager.cpp
+ REXCVAR_DECLARE(int32_t, fnxf_xiii_2_diag_prepass_recompile_one_in);  // fnxf_xiii_2 (2026-12-02): nx_shaders/shader_prepass_switch.cpp
+diff --git a/app/src/renut_engine/gpu/backend/memory_report.cpp b/app/src/renut_engine/gpu/backend/memory_report.cpp
+index 36e0eea0c38ae048e80dce9de8cb0de328a12468..57256a631489ed36318fd15088ac07b3829014dc 100644
+--- a/app/src/renut_engine/gpu/backend/memory_report.cpp
++++ b/app/src/renut_engine/gpu/backend/memory_report.cpp
+@@ -264,6 +264,12 @@ bool HeapBytesReadable(const void *address, size_t bytes) {
+ #endif
+ 
+ void LogHeapMap(const char *when) {
++#if defined(__SWITCH2__)
++  // Switch 2 port (2026-12-29): the walk below reads newlib's chunks; libounce's heap is mimalloc's.
++  RGPU_INFO("[heapmap] {}: {:.0f} MB free of {:.0f} MB", when, double(heapGetFreeSize()) / (1 << 20),
++            double(heapGetTotalSize()) / (1 << 20));
++  return;
++#endif
+ #if defined(__SWITCH__)
+   constexpr uint32_t kClusters = 24, kStrays = 256, kSites = 128, kLowTail = 24;
+   static renut::nxs::HeapCluster clusters[kClusters];
+diff --git a/app/src/renut_engine/gpu/fnxf_xiii_2_renut_tuning.cpp b/app/src/renut_engine/gpu/fnxf_xiii_2_renut_tuning.cpp
+index 885c43e7ab9c27d770c16381e31231e20e3ee77f..b4c05cd412e8ccdf7c5b29ca05dd269b95771f18 100644
+--- a/app/src/renut_engine/gpu/fnxf_xiii_2_renut_tuning.cpp
++++ b/app/src/renut_engine/gpu/fnxf_xiii_2_renut_tuning.cpp
+@@ -71,7 +71,12 @@ REXCVAR_DECLARE(bool, fnxf_xiii_2_gpu_tess_grid);   // likewise
+ // discard is not the blend's no-op there is not found yet; the native renderer keeps fnxf_xiii_2_gpu_blend_skip.
+ // fnxf_xiii_2 (2026-11-18, ported from another port of 2026-11-13): sdk/src/ui/switch_perf.cpp reads
+ // "fnxf_xiii_2_async_present" by name. There: 28.96 fps mean / 27.08 worst window against 28.28-28.40 / 25.69-25.98.
+-REXCVAR_DEFINE_BOOL(fnxf_xiii_2_async_present, true, "Game/Enhancements",
++#if defined(__SWITCH2__)
++constexpr bool kAsyncPresentDefault = false;  // Switch 2 port (2026-12-29): the helper is written for libnx's binder calls
++#else
++constexpr bool kAsyncPresentDefault = true;
++#endif
++REXCVAR_DEFINE_BOOL(fnxf_xiii_2_async_present, kAsyncPresentDefault, "Game/Enhancements",
+                     "The window's two binder calls of a present (queue the image, dequeue the next one: about 2.7 ms a "
+                     "frame) are made by a helper thread, so the renderer's thread records the next frame instead of "
+                     "waiting for the compositor's answers. The same calls in the same order");
+@@ -468,7 +473,12 @@ REXCVAR_DEFINE_BOOL(fnxf_xiii_2_renut_memory_policy, kMemoryPolicyDefault, "Game
+ // QueryGpuMemory: at most 8 pieces, 512 MB, for the texture cache), no longer the heap's room: the reserve only keeps
+ // space inside the image heap for the next textures, where 192 would leave the cache little beyond the render targets
+ // (the simulation with 192: as many textures released as before the pool).
+-REXCVAR_DEFINE_INT32(fnxf_xiii_2_renut_textures_reserve_mb, 64, "Game",
++#if defined(__SWITCH2__)
++constexpr int kTexturesReserveMB = 192;  // Switch 2 port (2026-12-29): no common pool there, so FF XIII's value
++#else
++constexpr int kTexturesReserveMB = 64;
++#endif
++REXCVAR_DEFINE_INT32(fnxf_xiii_2_renut_textures_reserve_mb, kTexturesReserveMB, "Game",
+                      "fnxf_xiii_2_renut_memory_policy: with less than this much of the GPU memory budget left, or the "
+                      "bindless table three quarters full (checked every 32 frames), the host textures not bound for "
+                      "120 frames are released (made again from guest memory when bound). Never a resolve destination "
+diff --git a/app/src/renut_engine/gpu/nx_shaders/thread_alloc.cpp b/app/src/renut_engine/gpu/nx_shaders/thread_alloc.cpp
+index b17100323277cc355537499c4a35e8ec39da749d..94bfb096fea0f1564118e50779bd70f7fefe76f5 100644
+--- a/app/src/renut_engine/gpu/nx_shaders/thread_alloc.cpp
++++ b/app/src/renut_engine/gpu/nx_shaders/thread_alloc.cpp
+@@ -1065,6 +1065,15 @@ uint32_t renut::nxs::PoolStart(PoolStartInfo *info) {
+     return g_pieces.Ready() ? g_pieces.Pieces() : 0;  // once
+   }
+   const size_t chunks_freed = ReleaseEmptyChunks();
++#if defined(__SWITCH2__)
++  // Switch 2 port (2026-12-29): no common pool. Its figures (mallinfo, the largest free block) and its limits are for
++  // newlib's heap on the Switch 1; libounce's malloc is mimalloc. The renderer then reserves as FF XIII's Switch 2 port
++  // (Gungnir) does, and the texture budget is heapGetFreeSize's (backend/memory_report.cpp HeapRoomBytes).
++  g_small_state.store(3, std::memory_order_release);
++  if (info)
++    info->chunks_freed = chunks_freed;
++  return 0;
++#endif
+   // newlib's (state 1: this call's own allocations do not come back here).
+   void *base = nullptr;
+   uint32_t pieces = kPoolPieces;
+diff --git a/app/src/renut_engine/gpu/render/draw.cpp b/app/src/renut_engine/gpu/render/draw.cpp
+index 76292931408b839b746cb2257b5c79c1d680cd7d..477c8815b2e89ff5c908e4fda18131cb1c28f02c 100644
+--- a/app/src/renut_engine/gpu/render/draw.cpp
++++ b/app/src/renut_engine/gpu/render/draw.cpp
+@@ -419,6 +419,11 @@ namespace fnxf_xiii_2 {
+ uint32_t RenderHeight();  // cpu/fnxf_xiii_2_render_resolution.cpp
+ }
+ 
++// Switch 2 port (2026-12-29): at file scope; inside the unnamed namespace GCC 15 gives it internal linkage.
++#if defined(__SWITCH__)
++extern "C" bool (*g_rex_fault_probe_hook)(uint64_t far, uint64_t pc, bool is_write);  // sdk/src/core/exception_handler_switch*.cpp
++#endif
++
+ namespace renut::gpu {
+ 
+ // fnxf_xiii_2 (2026-11-26): d3d/hooks/query.cpp: the renderer's own draws between them kept out of the game's open
+@@ -6286,9 +6291,6 @@ void ResolveReadWatchLocked(u32 dest_va, const TextureFetch &fetch) {
+ 
+ // fnxf_xiii_2 (2026-10-27, fnxf_xiii_2_diag_card_writers): see the cvar. The SDK's fault probe (exception_handler_switch.cpp)
+ // gives the unmapped pages' faults to CardWriterFault before anything else.
+-#if defined(__SWITCH__)
+-extern "C" bool (*g_rex_fault_probe_hook)(uint64_t far, uint64_t pc, bool is_write);
+-#endif
+ struct CardWriterPage {
+   u32 page = 0;            // physical (0: free)
+   u32 writes = 0;          // g_game_writes of the page and the one before when it was unmapped
+diff --git a/sdk/include/rex/system/xfile.h b/sdk/include/rex/system/xfile.h
+index 8b164c5083d2c32afdaff966a7d90a7eee47fbfc..45a6da7d833c4312049d5ce1ec6c0820c012fd28 100644
+--- a/sdk/include/rex/system/xfile.h
++++ b/sdk/include/rex/system/xfile.h
+@@ -14,6 +14,7 @@
+ #include <filesystem>
+ #include <mutex>
+ 
++#include <rex/system/xmemory.h>
+ #include <rex/filesystem/device.h>
+ #include <rex/filesystem/entry.h>
+ #include <rex/filesystem/file.h>
+@@ -42,7 +43,7 @@ class X_FILE_DIRECTORY_INFORMATION {
+   char file_name[1];               // 0x40
+ 
+   void Write(uint8_t* base, uint32_t p) {
+-    uint8_t* dst = base + p;
++    uint8_t* dst = rex::memory::GuestPtr(base, p);
+     uint8_t* src = reinterpret_cast<uint8_t*>(this);
+     X_FILE_DIRECTORY_INFORMATION* right;
+     do {
+diff --git a/sdk/src/audio/switch/switch_audio_system.cpp b/sdk/src/audio/switch/switch_audio_system.cpp
+index b10ef76b5e86d5b39ed5c47bf194df33e40180fb..9e60ca66a2dc83db07bab4d9932504f1ce0f584c 100644
+--- a/sdk/src/audio/switch/switch_audio_system.cpp
++++ b/sdk/src/audio/switch/switch_audio_system.cpp
+@@ -27,7 +27,14 @@
+ #include <switch.h>
+ 
+ // fnxf_xiii_2 (2026-11-19): see OutputThreadMain.
+-REXCVAR_DEFINE_INT32(audio_output_thread_cores, 6, "Audio",
++#if defined(__SWITCH2__)
++#define FF13_AUDIO_OUTPUT_CORES 0x22  // Switch 2 port (2026-12-29): cores 1 and 5, as the other audio threads (sdk/src/system/xthread.cpp)
++#define FF13_AUDIO_OUTPUT_CORES_ALL 0x3F
++#else
++#define FF13_AUDIO_OUTPUT_CORES 6
++#define FF13_AUDIO_OUTPUT_CORES_ALL 0x7
++#endif
++REXCVAR_DEFINE_INT32(audio_output_thread_cores, FF13_AUDIO_OUTPUT_CORES, "Audio",
+                      "Switch: the cores the audio output thread may run on, as a mask (6 = cores 1 and 2, the default "
+                      "since 2026-11-19). 0: where it is created (core 0, beside the game's main thread)")
+     .lifecycle(rex::cvar::Lifecycle::kInitOnly);
+@@ -56,6 +63,10 @@ REXCVAR_DEFINE_BOOL(audio_switch_protect, true, "Audio",
+                     "(rex/audio/switch/output_protect.h); read when the audio is opened");
+ #endif
+ 
++extern "C" {
++unsigned g_rex_audio_output_thread_handle = 0;  // fnxf_xiii_2 (2026-11-19): for the app's in-run A/B of its cores
++}
++
+ namespace rex::audio::nx {
+ 
+ namespace {
+@@ -73,9 +84,6 @@ constexpr uint32_t kBufferAllocBytes = (kBufferBytes + 0xFFF) & ~0xFFFu;
+ // Above guest threads (0x3B) so the device is never starved, like the audio
+ // pump of MarathonRecomp-NX (0x2B).
+ constexpr int kOutputThreadPriority = 0x2B;
+-extern "C" {
+-unsigned g_rex_audio_output_thread_handle = 0;  // fnxf_xiii_2 (2026-11-19): for the app's in-run A/B of its cores
+-}
+ constexpr size_t kOutputThreadStack = 0x10000;
+ // Bounded so the thread notices shutdown even if the device stops releasing.
+ constexpr u64 kWaitTimeoutNs = 100'000'000;
+@@ -653,8 +661,12 @@ void SwitchAudioSystem::OutputThreadMain() {
+   // above the game's main thread (0x2B against 0x3B; 1.2 % of the core in New Bodhum). audio_output_thread_cores
+   // gives it other cores; the handle is kept for the app's in-run A/B (target 26).
+   g_rex_audio_output_thread_handle = threadGetCurHandle();
+-  if (const int mask = REXCVAR_GET(audio_output_thread_cores) & 0x7; mask != 0) {
++  if (const int mask = REXCVAR_GET(audio_output_thread_cores) & FF13_AUDIO_OUTPUT_CORES_ALL; mask != 0) {
++#if defined(__SWITCH2__)
++    const int preferred = __builtin_ctz(unsigned(mask));  // the lowest: core 1 (core 5 is the pipeline compiles')
++#else
+     const int preferred = 31 - __builtin_clz(unsigned(mask));
++#endif
+     const bool ok = R_SUCCEEDED(svcSetThreadCoreMask(CUR_THREAD_HANDLE, preferred, u32(mask)));
+     REXLOG_INFO("SwitchAudioSystem: output thread on cores mask 0x{:X}, preferred {}{}", mask, preferred,
+                 ok ? "" : " (NOT accepted)");
+diff --git a/sdk/src/core/ppc_exact_log.cpp b/sdk/src/core/ppc_exact_log.cpp
+index 8a9604f9f1846dc24943531657b0516fab4c0efa..9f66469a5a3b2a6022607b16edf55a7a411b1323 100644
+--- a/sdk/src/core/ppc_exact_log.cpp
++++ b/sdk/src/core/ppc_exact_log.cpp
+@@ -19,6 +19,7 @@
+ #include <cstring>
+ #include <string>
+ 
++#include <rex/system/xmemory.h>
+ #include <rex/logging.h>
+ #include <rex/memory/utils.h>
+ 
+@@ -120,7 +121,7 @@ static bool Read32(const uint8_t* base, uint32_t a, uint32_t& out) {
+     return false;
+   size_t length = 4;
+   rex::memory::PageAccess access;
+-  void* p = const_cast<uint8_t*>(base + a);
++  void* p = const_cast<uint8_t*>(rex::memory::GuestPtr(base, a));
+   if (!rex::memory::QueryProtect(p, length, access) ||
+       (static_cast<int>(access) & static_cast<int>(rex::memory::PageAccess::kReadOnly)) == 0)
+     return false;
+diff --git a/sdk/src/system/xobject.cpp b/sdk/src/system/xobject.cpp
+index 59a3c5ccc4c7c6fa97516ddabd376b76564dc589..b6f4fe84298962e369773d4802ab687e112ceb36 100644
+--- a/sdk/src/system/xobject.cpp
++++ b/sdk/src/system/xobject.cpp
+@@ -137,6 +137,10 @@ extern "C" void RexSwitchNoteCritSec(uint32_t cs, uint32_t owner, int32_t lock,
+ // MGR's main thread blocks in RtlEnterCriticalSection on the section whose address the game keeps at 0x83664BF0
+ // (sub_825550A8 -> sub_82589268): its words as the guest sees them.
+ extern "C" int RexSwitchCritSecDump(char* out, int size) {
++#if !defined(REX_WATCH_MGR_CRITSEC)  // FF XIII-2 (2026-12-29): that address is another game's; anything may be there here
++  (void)out, (void)size;
++  return 0;
++#endif
+   auto* memory = REX_KERNEL_MEMORY();
+   if (!memory) return 0;
+   const uint32_t cs = rex::byte_swap(*memory->TranslateVirtual<const uint32_t*>(0x83664BF0u));
+@@ -152,6 +156,10 @@ extern "C" int RexSwitchCritSecDump(char* out, int size) {
+ 
+ // The watch in switch_perf.cpp (StallWatch): the host bytes of that critical section, once the game has made it.
+ extern "C" const uint8_t* RexSwitchWatchedCs(uint32_t* guest) {
++#if !defined(REX_WATCH_MGR_CRITSEC)
++  (void)guest;
++  return nullptr;
++#endif
+   auto* kernel = rex::system::kernel_state();
+   if (!kernel) return nullptr;
+   auto* memory = kernel->memory();
+diff --git a/sdk/src/system/xthread.cpp b/sdk/src/system/xthread.cpp
+index 02d7daeee6b2330508434bb9884356ab3cd54aac..beb033a0d955bb191bbb5948c727692e54dc7dd6 100644
+--- a/sdk/src/system/xthread.cpp
++++ b/sdk/src/system/xthread.cpp
+@@ -82,7 +82,19 @@ REXCVAR_DEFINE_BOOL(ignore_thread_affinities, true, "Kernel",
+ // 82BB9BF0 (FF XIII 829E0338: one thread, priority 16, its context at 4000xxxx), the named task threads 82886E58
+ // (82795650: CDevCommon Task1-3, CDevSd StreamHandler / MSECHandler, Movie.Player.CommandHandler) and the four
+ // vfx-qix-effect threads 82BE4790 (82793F78, priority 1).
+-REXCVAR_DEFINE_STRING(switch_guest_thread_cores, "82BB9BF0:4,82886E58:6,82BE4790:7", "Kernel",
++// ff13 Switch 2 port (2026-12-20): six cores. The core-2 worker stays on core 2, the job workers get cores 2-5 (0x3C, the
++// other guest threads' cores: the render thread keeps core 1 to itself), the vfx threads cores 0 and 2-5 (0x3D: core 0
++// while the main thread waits for them at their barrier, as on the Switch 1). Masks up to 0x3F (kGuestCoreMaskAll).
++#if REX_PLATFORM_SWITCH2
++#define FF13_GUEST_THREAD_CORES "82BB9BF0:4,82886E58:3C,82BE4790:3D"
++#define FF13_AUDIO_THREAD_CORES 0x22  // cores 1 and 5, 1 preferred (the render thread's, idle most of a frame)
++#define FF13_CORE_MASK_ALL 0x3Fu
++#else
++#define FF13_GUEST_THREAD_CORES "82BB9BF0:4,82886E58:6,82BE4790:7"
++#define FF13_AUDIO_THREAD_CORES 6
++#define FF13_CORE_MASK_ALL 0x7u
++#endif
++REXCVAR_DEFINE_STRING(switch_guest_thread_cores, FF13_GUEST_THREAD_CORES, "Kernel",
+                       "Switch: cores of guest threads by entry point, \"ENTRY:MASK,...\" in hex (see the log's [threads] "
+                       "lines); empty: as before")
+     .lifecycle(rex::cvar::Lifecycle::kInitOnly);
+@@ -98,7 +110,7 @@ REXCVAR_DEFINE_BOOL(switch_flush_mode_fixed, true, "Kernel",
+ namespace rex::ppc {
+ bool g_flush_mode_fixed = false;
+ }  // namespace rex::ppc
+-REXCVAR_DEFINE_INT32(switch_audio_thread_cores, 6, "Kernel",
++REXCVAR_DEFINE_INT32(switch_audio_thread_cores, FF13_AUDIO_THREAD_CORES, "Kernel",
+                      "Switch: core mask of the XMA Decoder and Audio Worker threads (bit n = core n; 7 = all three, "
+                      "as before; 0 = leave as created)")
+     .range(0, int32_t(FF13_CORE_MASK_ALL))
+diff --git a/switch2/tools/make-release.sh b/switch2/tools/make-release.sh
+index 14fa589037207a2a0c9159f9c742ac69b4ae1542..c7b7881179f8acc2aef6f783db27fcfff83e839a 100755
+--- a/switch2/tools/make-release.sh
++++ b/switch2/tools/make-release.sh
+@@ -1,10 +1,10 @@
+ #!/bin/bash
+ # Switch 2 port: packs a release, dist/<name>-<version>.zip, laid out as the SD card's root.
+ #
+-#   switch/fnxf_xiii_2/fnxf_xiii_2.nro        the homebrew (kaiHEN's hbmenu lists it)
+-#   switch/fnxf_xiii_2/shaders/*.txt        upstream's recorded shader lists (hashes and pipeline states, no shader code)
+-#   switch/fnxf_xiii_2/lang/pl.zip          upstream's Polish language pack (made with the translators' permission)
+-#   switch/fnxf_xiii_2/assets/              empty, with a note: the user's own extracted discs go there
++#   switch/fnxf_xiii-2/fnxf_xiii_2.nro        the homebrew (kaiHEN's hbmenu lists it)
++#   switch/fnxf_xiii-2/shaders/*.txt        upstream's recorded shader lists (hashes and pipeline states, no shader code)
++#   switch/fnxf_xiii-2/lang/pl.zip          upstream's Polish language pack (made with the translators' permission)
++#   switch/fnxf_xiii-2/assets/              empty, with a note: the user's own extracted discs go there
+ #   README.txt, LICENSE.txt, uam2-raw-handles.patch, drako3d-queue-memory.patch
+ #
+ # Never in the zip: default.xex, disc contents, ISOs, shaders built from the game, app/generated/ (the code
+@@ -57,7 +57,7 @@ if pgrep -f "ninja.*$BUILD" >/dev/null; then die "a build is running in $BUILD";
+ 
+ STAGE=$(mktemp -d)
+ trap 'rm -rf "$STAGE"' EXIT
+-APPDIR=$STAGE/switch/fnxf_xiii_2
++APPDIR=$STAGE/switch/fnxf_xiii-2
+ mkdir -p "$APPDIR/shaders" "$APPDIR/lang" "$APPDIR/assets"
+ 
+ if [ "$WITH_NRO" = 1 ]; then
+@@ -100,16 +100,16 @@ cp shaders/fnxf_xiii_2_uam_paths_release.txt shaders/fnxf_xiii_2_variants_releas
+     "$APPDIR/shaders/"
+ cp lang/pl.zip "$APPDIR/lang/"
+ cat > "$APPDIR/assets/PUT-YOUR-GAME-HERE.txt" <<'EOF'
+-Copy here the contents of YOUR OWN Final Fantasy XIII Xbox 360 discs (Title ID 535107E4, disc 1 Media ID 602A3E5A):
++Copy here the contents of YOUR OWN Final Fantasy XIII-2 Xbox 360 discs (Title ID 53510806, Media ID 02E81F15):
+ disc 1 first, then discs 2 and 3, skipping the files that are already there. You get default.xex, nxeart and
+ white_data/ here. No game file comes with this port.
+ EOF
+ cp LICENSE "$STAGE/LICENSE.txt"
+ cp switch2/drako/uam2-raw-handles.patch switch2/drako/drako3d-queue-memory.patch "$STAGE/"
+-NRO_LINE="switch/fnxf_xiii_2/fnxf_xiii_2.nro  the homebrew"
++NRO_LINE="switch/fnxf_xiii-2/fnxf_xiii_2.nro  the homebrew"
+ [ "$WITH_NRO" = 1 ] || NRO_LINE="(no NRO in this zip: build it from the sources, see the project page)"
+ cat > "$STAGE/README.txt" <<EOF
+-$APP_NAME $VERSION - Final Fantasy XIII (Xbox 360) on the Nintendo Switch 2 (kaiHEN)
++$APP_NAME $VERSION - Final Fantasy XIII-2 (Xbox 360) on the Nintendo Switch 2 (kaiHEN)
+ Built from commit $COMMIT of branch switch2 of github.com/RAM-1EL/gungnir (sources and build guide).
+ 
+ A Switch 2 port of fnxf_xiii_2 by recomp-nx (github.com/recomp-nx/fnxf_xiii_2), the static recompilation of the
+@@ -117,39 +117,39 @@ Xbox 360 game for the Switch, running under kaiHEN and rendering with drako3d an
+ renderer, the settings menu and the language packs are fnxf_xiii_2's work; Gungnir adds the Switch 2 layer. The code
+ of the port is written with Claude (Anthropic's AI). The name: Gungnir is Odin's spear, Lightning's Eidolon.
+ 
+-NO GAME FILE IS INCLUDED. You need your own Final Fantasy XIII Xbox 360 discs.
++NO GAME FILE IS INCLUDED. You need your own Final Fantasy XIII-2 Xbox 360 discs.
+ 
+ EXPERIMENTAL SOFTWARE, USE IT AT YOUR OWN RISK. Homebrew on the Switch 2 through kaiHEN is unofficial and carries
+-risks, up to bricking the console. This port writes only to the SD card (sdmc:/switch/fnxf_xiii_2/), never to the
++risks, up to bricking the console. This port writes only to the SD card (sdmc:/switch/fnxf_xiii-2/), never to the
+ console's storage, and is checked for it at each build, but it comes with no warranty of any kind.
+ 
+ In this zip, laid out as the SD card's root:
+   $NRO_LINE
+-  switch/fnxf_xiii_2/shaders/          the shader lists the first start compiles (from fnxf_xiii_2)
+-  switch/fnxf_xiii_2/lang/pl.zip       Polish language pack (fnxf_xiii_2, from the CosmoFF fan translation)
+-  switch/fnxf_xiii_2/assets/           empty: your extracted discs go here
++  switch/fnxf_xiii-2/shaders/          the shader lists the first start compiles (from fnxf_xiii_2)
++  switch/fnxf_xiii-2/lang/pl.zip       Polish language pack (fnxf_xiii_2, from the CosmoFF fan translation)
++  switch/fnxf_xiii-2/assets/           empty: your extracted discs go here
+ 
+ Install:
+   1. Copy the switch folder of this zip to the root of the SD card.
+-  2. Copy the contents of your disc 1 to sdmc:/switch/fnxf_xiii_2/assets/, then discs 2 and 3, skipping the
++  2. Copy the contents of your disc 1 to sdmc:/switch/fnxf_xiii-2/assets/, then discs 2 and 3, skipping the
+      files already there (default.xex, nxeart, white_data/ in assets/).
+   3. Start it from hbmenu. The first start compiles the game's shaders: about 8 minutes, once.
+ 
+ Boot menu: it opens by itself at the first start; then hold A, L or R while the game starts. Recommended
+ settings: handheld frame interval 1 (60 fps), 1280x720, upscaler FSR 1; or 1600x900 with FSR 1, sharper but a
+ little short of 60 fps in busy scenes; docked 1920x1080. 1920x1080 in handheld mode runs at 45-50 fps.
+-L3 + R3 shows a performance counter. Saves: sdmc:/switch/fnxf_xiii_2/User/.
++L3 + R3 shows a performance counter. Saves: sdmc:/switch/fnxf_xiii-2/User/.
+ 
+ Known limits: shader compiling at the first start (about 8 minutes, once); short hitches when the game meets a
+ new shader variant in play; 1920x1080 in handheld mode runs at 45-50 fps; the whole game has not been played through.
+ 
+-Updating from 0.1.0 or 0.1.1: replace switch/fnxf_xiii_2/fnxf_xiii_2.nro, nothing else. Saves, settings and compiled shaders stay.
++Updating from 0.1.0 or 0.1.1: replace switch/fnxf_xiii-2/fnxf_xiii_2.nro, nothing else. Saves, settings and compiled shaders stay.
+ 
+ Reporting a bug: say what you were doing, where, in which mode and with which settings. After a crash, copy the
+-folder sdmc:/switch/fnxf_xiii_2/log (rex_crash.log in it, if there is one) BEFORE starting the game
++folder sdmc:/switch/fnxf_xiii-2/log (rex_crash.log in it, if there is one) BEFORE starting the game
+ again: a new start can replace them. No fnxf_xiii_2.toml comes with this zip on purpose (it turns on performance
+ measurements that cost speed): do not add one unless you are asked to.
+-If shader compiling failed or is stuck after an update, delete sdmc:/switch/fnxf_xiii_2/shaders/ and copy the
++If shader compiling failed or is stuck after an update, delete sdmc:/switch/fnxf_xiii-2/shaders/ and copy the
+ three .txt files of this zip there again.
+ 
+ Final Fantasy XIII is (c) SQUARE ENIX. This is a fan project, not affiliated with or endorsed by SQUARE ENIX,
+@@ -159,7 +159,7 @@ and drako3d (ouncebrew) this build uses.
+ EOF
+ 
+ # 5b. only what may be shipped
+-BAD=$(cd "$STAGE" && find . -type f | grep -v -E '^\./(README\.txt|LICENSE\.txt|uam2-raw-handles\.patch|drako3d-queue-memory\.patch|switch/fnxf_xiii_2/(fnxf_xiii_2\.nro|shaders/(fnxf_xiii_2_uam_paths|fnxf_xiii_2_variants|pipeline_list)_release\.txt|lang/pl\.zip|assets/PUT-YOUR-GAME-HERE\.txt))$' || true)
++BAD=$(cd "$STAGE" && find . -type f | grep -v -E '^\./(README\.txt|LICENSE\.txt|uam2-raw-handles\.patch|drako3d-queue-memory\.patch|switch/fnxf_xiii-2/(fnxf_xiii_2\.nro|shaders/(fnxf_xiii_2_uam_paths|fnxf_xiii_2_variants|pipeline_list)_release\.txt|lang/pl\.zip|assets/PUT-YOUR-GAME-HERE\.txt))$' || true)
+ [ -z "$BAD" ] || die "files not on the allowed list: $BAD"
+ if (cd "$STAGE" && find . -iname '*.xex' -o -iname '*.iso' -o -iname '*.wmp' -o -iname '*.x360.bin' -o -iname '*.toml' -o -path '*generated*' | grep -q .); then
+     die "game data in the stage"

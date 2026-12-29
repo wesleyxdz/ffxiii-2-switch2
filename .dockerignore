@@ -1,0 +1,10 @@
+.git
+/out
+/dist
+/game
+/merge-work
+/app/generated
+/app/assets/*.xex
+/app/assets/*.xexp
+/put-your-game-here
+/for-your-sd-card
