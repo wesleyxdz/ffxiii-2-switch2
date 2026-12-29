@@ -13,6 +13,10 @@ Experimental homebrew. Use it at your own risk.
 1. WHAT YOU NEED
 ----------------
 [ ] A Switch 2 that can start kaiHEN and hbmenu, with about 12 GB free on the SD card.
+      Tested with:  firmware 23.0.1
+                    Civ-Autoloader 1.5     https://github.com/SeanHeuc/civ-autoloader
+                    kaiHEN 20261208.1      https://github.com/SeanHeuc/kaihen (SeanHeuc's fork)
+      Other versions have not been tried. Do not update the console's firmware for this.
 [ ] Your own Final Fantasy XIII-2 Xbox 360 disc as an .iso file.
       Title ID 53510806, Media ID 02E81F15
 [ ] Title Update 6 for that disc (version 0.0.6.11). It is a file without extension, about 31 MB, and its name starts

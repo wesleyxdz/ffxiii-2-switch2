@@ -43,6 +43,18 @@ Version 1.0, 29 December 2026 ([changelog](../CHANGELOG.md)). Tested by one pers
 
 The build that was tested has no profile-guided optimisation yet.
 
+**The console it was tested on:**
+
+| | Version |
+| --- | --- |
+| Switch 2 firmware | 23.0.1 |
+| [Civ-Autoloader](https://github.com/SeanHeuc/civ-autoloader) by SeanHeuc | 1.5, on an ESP32-WROOM |
+| [kaiHEN](https://github.com/SeanHeuc/kaihen/releases/tag/20261208.1), SeanHeuc's fork of [ouncebrew's](https://github.com/ouncebrew/kaihen) | 20261208.1 |
+| SD card | 256 GB, exFAT |
+
+Other versions may work just as well; they have not been tried. This page does not cover setting these up: follow their own guides, and do not update
+the console's firmware for this.
+
 ## The easy way
 
 1. Download this repository (**Code**, then **Download ZIP**) and unpack it.
@@ -380,6 +392,7 @@ cores, newlib or libnx. The compiler finds none of the first three for you.
 - [fincs](https://github.com/fincs) and [PalindromicBreadLoaf](https://github.com/PalindromicBreadLoaf):
   [drako3d](https://github.com/ouncebrew/drako3d) and [uam2](https://github.com/ouncebrew/uam2).
 - [ouncebrew](https://github.com/ouncebrew) and its contributors: kaiHEN, libounce, ounce-devkit and drakotools.
+- [SeanHeuc](https://github.com/SeanHeuc): Civ-Autoloader and the kaiHEN fork it was tested with.
 - Trishula (the Asura's Wrath port), whose memory layout for kaiHEN Gungnir uses.
 
 **The recompilation and the renderer**

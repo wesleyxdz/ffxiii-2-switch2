@@ -32,6 +32,8 @@ Versie 1.0, 29 december 2026, getest door één persoon op één console:
   is zonder problemen verslagen.
 - **Snelheid:** 60 fps in het begin van de game, op de tv. Ook het strand met Serah loopt soepel, volgens FNXF XIII-2 de zwaarste
   plek voor de processor.
+- **Getest met:** Switch 2-firmware 23.0.1, [Civ-Autoloader](https://github.com/SeanHeuc/civ-autoloader) 1.5 en
+  [kaiHEN](https://github.com/SeanHeuc/kaihen/releases/tag/20261208.1) 20261208.1 (de fork van SeanHeuc). Andere versies zijn niet geprobeerd.
 - **Nog niet gemeld:** gebieden na New Bodhum, DLC en de hele game uitspelen.
 
 ## Zo maak je hem zelf
