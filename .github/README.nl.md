@@ -8,6 +8,15 @@
 **[Gungnir](https://github.com/RAM-1EL/gungnir) van RAMIEL**: de Xbox 360-versie van Final Fantasy XIII-2, omgezet naar native
 ARM64-code, op de Switch 2 onder [kaiHEN](https://github.com/ouncebrew/kaihen).
 
+> [!WARNING]
+> **Dit is de eerste release. Reken op fouten.** Hij is getest door één persoon, op één console, en alleen in het eerste deel van de game.
+> - De game kan **crashen, vastlopen of niet verder laden**, ook op plekken waar het eerder goed ging.
+> - Je kunt **beeld- of geluidsfouten, vertragingen en haperingen** tegenkomen.
+> - Latere gebieden, DLC en de hele game uitspelen zijn **niet getest**. Je kunt vast komen te zitten.
+> - **Sla vaak op, in meer dan één slot**, en kopieer `/switch/fnxf_xiii-2/User/` af en toe naar je pc. Een save kan verloren of stuk gaan.
+> - Gaat er iets mis? Kopieer `boot.txt`, `log` en `logs` **voordat je de game opnieuw start**, en open hier een issue. Meld het niet bij
+>   recomp-nx of RAMIEL. Dit is een hobbyproject: een oplossing kan even duren of uitblijven.
+
 > **Dit project staat op de schouders van twee andere.** recomp-nx heeft de game omgezet en op de Switch laten draaien.
 > RAMIEL heeft uitgezocht hoe zo'n port op de Switch 2 werkt. Hier zijn die twee samengevoegd en passend gemaakt. Vind je
 > het mooi, geef dan *hun* projecten een ster.

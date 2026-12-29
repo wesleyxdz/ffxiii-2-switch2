@@ -7,6 +7,13 @@ NO GAME FILES ARE INCLUDED. BRING YOUR OWN GAME. WE DO NOT SUPPORT PIRACY.
 You need your own, legally obtained Xbox 360 copy of Final Fantasy XIII-2 and its Title Update 6. There is no ready-made
 program either: you build your own from your copy. Do not ask for, share or link to game files, ISOs or built NROs.
 
+*** THIS IS THE FIRST RELEASE. EXPECT BUGS. ***
+It was tested by one person, on one console, and only in the first part of the game.
+- The game can crash, freeze or stop loading. Graphics or sound errors, slowdowns and stutter are possible.
+- Later areas, DLC and a full playthrough are untested. You could get stuck.
+- Save often, in more than one slot, and copy /switch/fnxf_xiii-2/User/ to your PC now and then.
+- After a crash: copy boot.txt, log and logs BEFORE you start the game again (see part 6).
+
 Experimental homebrew. Use it at your own risk.
 
 

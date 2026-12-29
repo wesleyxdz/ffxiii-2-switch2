@@ -8,6 +8,15 @@
 **[Gungnir](https://github.com/RAM-1EL/gungnir) by RAMIEL**: the Xbox 360 release of Final Fantasy XIII-2, statically
 recompiled to native ARM64 code, running on the Switch 2 under [kaiHEN](https://github.com/ouncebrew/kaihen).
 
+> [!WARNING]
+> **This is the first release. Expect bugs.** It was tested by one person, on one console, and only in the first part of the game.
+> - The game can **crash, freeze or stop loading**, also in places where it worked before.
+> - You may see **graphics or sound errors, slowdowns and stutter**.
+> - Later areas, DLC and a full playthrough are **untested**. You could get stuck.
+> - **Save often, in more than one slot**, and copy `/switch/fnxf_xiii-2/User/` to your PC now and then. A save can be lost or damaged.
+> - Something wrong? Copy `boot.txt`, `log` and `logs` **before you start the game again**, and open an issue here. Please do not report it
+>   to recomp-nx or RAMIEL. This is a hobby project: a fix may take time, or may not come.
+
 > **This project stands on two others.** recomp-nx recompiled the game and made it run on the Switch: the renderer, the
 > settings menu, the shader lists and the game's fixes are theirs. RAMIEL worked out how such a port runs on the
 > Switch 2. What was done here is joining the two and making them fit. If you like it, star *their* repositories.
