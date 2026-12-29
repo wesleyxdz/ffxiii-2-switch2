@@ -1,4 +1,6 @@
-# Final Fantasy XIII-2 op de Nintendo Switch 2
+# FF XIII-2 recomp
+
+**Final Fantasy XIII-2 op de Nintendo Switch 2** · versie 1.0 · door recomp-nx, RAMIEL en wesleyxdz
 
 *[English](README.md)*
 

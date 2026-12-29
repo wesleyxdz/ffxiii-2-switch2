@@ -1,6 +1,6 @@
 FF XIII-2 RECOMP 1.0: FINAL FANTASY XIII-2 ON THE NINTENDO SWITCH 2
 ===================================================================
-FNXF XIII-2 by recomp-nx, with the Switch 2 layer of Gungnir by RAMIEL.
+By recomp-nx, RAMIEL and wesleyxdz. Made from FNXF XIII-2 by recomp-nx and the Switch 2 layer of Gungnir by RAMIEL.
 
 You put in your own disc and title update; you get out a folder for your SD card.
 NO GAME FILES ARE INCLUDED. BRING YOUR OWN GAME. WE DO NOT SUPPORT PIRACY.
@@ -101,7 +101,12 @@ The game adds these by itself: User\ (your saves), log\, logs\, boot.txt and mor
 
 5. THE FIRST START
 ------------------
-1. Start kaiHEN, then hbmenu, and choose FF XIII-2 recomp.
+1. Start kaiHEN, then hbmenu, and choose FF XIII-2 recomp. It shows:
+
+     FF XIII-2 recomp
+     Author: recomp-nx, RAMIEL, wesleyxdz
+     Version: 1.0
+
 2. The settings menu opens. These settings were tested, docked on a TV, at 60 fps:
 
      Docked settings             Frame interval       1   (60 fps; 2 is 30 fps)
