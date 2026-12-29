@@ -25,7 +25,7 @@ recompiled to native ARM64 code, running on the Switch 2 under [kaiHEN](https://
 
 ## Status
 
-First version, 29 December 2026. Tested by one person, on one console, in a first play session:
+Version 1.0, 29 December 2026 ([changelog](../CHANGELOG.md)). Tested by one person, on one console, in a first play session:
 
 | | |
 | --- | --- |

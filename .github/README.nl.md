@@ -24,7 +24,7 @@ ARM64-code, op de Switch 2 onder [kaiHEN](https://github.com/ouncebrew/kaihen).
 
 ## Stand
 
-Eerste versie, 29 december 2026, getest door één persoon op één console:
+Versie 1.0, 29 december 2026, getest door één persoon op één console:
 
 - **Werkt:** opstarten, menu, shaders maken, titelscherm, New Game, opslaan en laden, beeld en kleuren. Ook de baas Gogmagog
   is zonder problemen verslagen.
