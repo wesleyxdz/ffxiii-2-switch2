@@ -12,6 +12,7 @@
 // job through the thunk sub_824C2C48 (both from fnxf_xiii_2_half_rate.cpp's hooks).
 #include <rex/cvar.h>
 #include <rex/logging.h>
+#include <rex/platform.h>
 
 #include <algorithm>
 #include <atomic>
@@ -38,6 +39,13 @@ extern "C" unsigned g_rex_timer_queue_thread_handle;  // sdk/src/core/timer_queu
 namespace fnxf_xiii_2::core0 {
 namespace {
 constexpr uint32_t kMaxWorkers = 8;
+// Switch 2 (2026-12-29): the six-core layout of switch_guest_thread_cores (sdk xthread.cpp: guest threads on cores 2-5,
+// the render thread alone on 1). The Switch 1's masks kept these threads off cores 3-5.
+#if REX_PLATFORM_SWITCH2
+constexpr uint32_t kOffCore0 = 0x3C, kWithCore0 = 0x3D;
+#else
+constexpr uint32_t kOffCore0 = 0x6, kWithCore0 = 0x7;
+#endif
 std::atomic<uint32_t> g_main{0};
 std::atomic<uint32_t> g_workers[kMaxWorkers];
 std::atomic<uint32_t> g_worker_count{0};
@@ -59,7 +67,7 @@ void Set(int state) {
   const uint32_t n = std::min(g_worker_count.load(std::memory_order_relaxed), kMaxWorkers);
   for (uint32_t i = 0; i < n; ++i)
     if (const uint32_t worker = g_workers[i].load(std::memory_order_relaxed))
-      svcSetThreadCoreMask(worker, 2, (state & 2) ? 0x7 : 0x6);
+      svcSetThreadCoreMask(worker, 2, (state & 2) ? kWithCore0 : kOffCore0);
 #endif
   g_state.store(state, std::memory_order_relaxed);
 }
@@ -73,9 +81,9 @@ void SetOthers(bool off_core0) {
   const uint32_t n = std::min(g_effect_count.load(std::memory_order_relaxed), kMaxWorkers);
   for (uint32_t i = 0; i < n; ++i)
     if (const uint32_t effect = g_effects[i].load(std::memory_order_relaxed))
-      svcSetThreadCoreMask(effect, 2, off_core0 ? 0x6 : 0x7);
+      svcSetThreadCoreMask(effect, 2, off_core0 ? kOffCore0 : kWithCore0);
   if (g_rex_timer_queue_thread_handle)
-    svcSetThreadCoreMask(g_rex_timer_queue_thread_handle, 2, off_core0 ? 0x6 : 0x7);
+    svcSetThreadCoreMask(g_rex_timer_queue_thread_handle, 2, off_core0 ? kOffCore0 : kWithCore0);
 #endif
   g_others_off.store(off_core0, std::memory_order_relaxed);
 }
@@ -138,7 +146,7 @@ void NoteJobThread() {
   g_workers[at].store(handle, std::memory_order_relaxed);
   const int state = g_state.load(std::memory_order_relaxed);
   if (state > 0 && (state & 2))
-    svcSetThreadCoreMask(handle, 2, 0x7);
+    svcSetThreadCoreMask(handle, 2, kWithCore0);
   REXLOG_INFO("[core0] job worker {} known", at);
 #endif
 }

@@ -52,6 +52,9 @@ void DrsOnGpuFrame(double ms);
 // fnxf_xiii_2 (2026-11-08): 'geometry': the transform on, depth tested and written (only those make a frame 3D gameplay;
 // the others are counted for the log).
 void DrsNoteSceneDraw(bool geometry);
+// Switch 2 (2026-12-29): dynamic resolution is on and none of the last 8 frames was a 3D scene (frame_interval.cpp: a
+// movie on the whole screen). False when it is off: the draws are not counted then.
+bool DrsNoSceneLately();
 // A host size as drawn this frame (the factor of the dynamic-resolution targets).
 uint32_t DrsDrawn(uint32_t host);
 // This frame's level as a texture's code (1 + the level; 0 without dynamic resolution), the step between two levels'

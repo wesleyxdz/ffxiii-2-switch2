@@ -1,5 +1,38 @@
 # Changelog: FF XIII-2 recomp
 
+## 1.1 (31 December 2026)
+
+A lot faster. Measured by eye on the built-in counter, by one person, docked at 1080p with MSAA 2x, FSR 1 and dynamic resolution at 70%:
+
+| Place | 1.0 | 1.1 |
+| --- | --- | --- |
+| Bresha Ruins, in the rain | about 38-42 fps | about 48-58 fps |
+| New Game, the opening fight with Bahamut | 60 fps in the opening | 60 fps, with a few small drops |
+
+It is not a locked 60 fps everywhere yet.
+
+**Faster**
+
+- 152 of the game's busiest functions now run as native code. They come in eight groups with a switch each (`fnxf_xiii_2_native13_a` to `fnxf_xiii_2_native13_h`), so a problem can be narrowed down.
+- Profile-guided optimisation: the compiler uses a recording of real play (`pgo/`) to decide what to make fast.
+- The threads get in each other's way less. The random generator of the effects gives a thread 16 numbers at once (`fnxf_xiii_2_random_batch`), the job queue no longer takes its lock to see that it is empty (`fnxf_xiii_2_native_job_queue`), and the main thread waits for the job workers by reading only (`fnxf_xiii_2_native_job_wait`).
+- The job workers and effect threads are spread over cores 2-5. They all preferred core 5 before, beside the shader compiles.
+
+**Movies**
+
+- The game's own movie format (Bink) is recognised and gets a steady 30 fps pace. Needs dynamic resolution on; `fnxf_xiii_2_bink_movies = false` turns it off. It does not fix the screen tearing.
+
+**The kit**
+
+- 93 of the native functions still follow the game's own code in places. That code is not in this repository: the kit makes those files on your PC from your own game (`tools/native13_make.py`, `app/native13_recipes`) and checks that each is identical to the tested one.
+- The guide explains how to back up your saves and take them to the new version.
+
+**Known problems**
+
+- Small drops remain, possibly from shaders that are compiled the first time they are seen.
+- Cutscenes can stutter and show screen tearing.
+- Tested for 15 minutes without a freeze: a save in Bresha Ruins, a New Game with the Bahamut fight, and the area after it. Later areas, DLC and a full playthrough are untested.
+
 ## 1.0 (29 December 2026)
 
 First version. FNXF XIII-2 1.0.2 by recomp-nx with the Switch 2 layer of Gungnir 0.1.2 by RAMIEL.

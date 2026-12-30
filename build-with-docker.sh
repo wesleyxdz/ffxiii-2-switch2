@@ -4,7 +4,7 @@
 #   JOBS=2 ./build-with-docker.sh     fewer compile jobs, for a PC with little memory
 set -euo pipefail
 cd "$(dirname "$0")"
-echo "FF XIII-2 recomp 1.0  -  by recomp-nx, RAMIEL and wesleyxdz"
+echo "FF XIII-2 recomp 1.1  -  by recomp-nx, RAMIEL and wesleyxdz"
 echo "Bring your own game. Read INSTRUCTIONS.txt first."
 docker info >/dev/null 2>&1 || { echo "Docker is not running (or needs sudo)." >&2; exit 1; }
 mkdir -p for-your-sd-card

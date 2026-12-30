@@ -1,6 +1,6 @@
 # FF XIII-2 recomp
 
-**Final Fantasy XIII-2 on the Nintendo Switch 2** · version 1.0 · by recomp-nx, RAMIEL and wesleyxdz
+**Final Fantasy XIII-2 on the Nintendo Switch 2** · version 1.1 · by recomp-nx, RAMIEL and wesleyxdz
 
 *[Nederlands](README.nl.md)*
 
@@ -9,7 +9,7 @@
 recompiled to native ARM64 code, running on the Switch 2 under [kaiHEN](https://github.com/ouncebrew/kaihen).
 
 > [!WARNING]
-> **This is the first release. Expect bugs.** It was tested by one person, on one console, and only in the first part of the game.
+> **This is an early release. Expect bugs.** It was tested by one person, on one console, and only in the first part of the game.
 > - The game can **crash, freeze or stop loading**, also in places where it worked before.
 > - You may see **graphics or sound errors, slowdowns and stutter**. **Cutscenes can stutter and show screen tearing.**
 > - Later areas, DLC and a full playthrough are **untested**. You could get stuck.
@@ -32,25 +32,25 @@ recompiled to native ARM64 code, running on the Switch 2 under [kaiHEN](https://
 > **Experimental. Use it at your own risk.** Homebrew on the Switch 2 is unofficial and carries risks, up to bricking or
 > banning the console. There is no warranty of any kind (see [LICENSE](../LICENSE)).
 
-**Jump to:** [the easy way](#the-easy-way) · [by hand](#by-hand-what-you-need) · [rebuild the merge](#rebuild-the-merge-yourself) · [settings](#settings) · [how it was made](#how-it-was-made) · [credits](#credits)
+**Jump to:** [the easy way](#the-easy-way) · [by hand](#by-hand-what-you-need) · [rebuild the merge](#rebuild-the-merge-yourself) · [saves and updating](#your-saves-back-up-and-update) · [settings](#settings) · [how it was made](#how-it-was-made) · [credits](#credits)
 
 ## Status
 
-Version 1.0, 29 December 2026 ([changelog](../CHANGELOG.md)). Tested by one person, on one console, in a first play session:
+**Version 1.1, 31 December 2026: a lot faster** ([what changed](../CHANGELOG.md)). Tested by one person, on one console:
 
 | | |
 | --- | --- |
 | Boot, settings menu, shader compilation | works |
 | Title screen, New Game | works |
 | Picture and colours | correct |
-| Speed | 60 fps in the opening of the game, on a TV (16.7 ms a frame on the built-in counter) |
+| Speed | 60 fps in the opening of the game, on a TV, with a few small drops. In the rain of Bresha Ruins about 48-58 fps (1.0: about 38-42) |
 | The beach of New Bodhum with Serah | runs smoothly. FNXF XIII-2 names the first time outside with her as the heaviest place for the CPU: 10-20 fps on a Switch 1 at stock clocks |
 | Saving and loading | works |
 | Boss fight | Gogmagog beaten without a problem |
-| Played so far | from the opening to the meteorite crash site in New Bodhum |
+| Played so far | from the opening to Bresha Ruins |
 | Later areas, DLC, a full playthrough | not reported yet |
 
-The build that was tested has no profile-guided optimisation yet.
+The build that was tested uses profile-guided optimisation, with the recording in `pgo/`. Your build uses the same one.
 
 **The console it was tested on:**
 
@@ -75,7 +75,9 @@ the console's firmware for this.
 **[INSTRUCTIONS.txt](../INSTRUCTIONS.txt)** explains every step, with the complete folder structure for the PC and the SD card, the settings,
 and what to do when something goes wrong.
 
-> The kit was run from start to finish, and the game it built was played on a Switch 2: it starts, and a save loads. The route [by hand](#by-hand-what-you-need) was followed from an empty Ubuntu machine to a
+> **1.1:** the game itself was built and played, but the full run of this kit from an empty start is still being tested. If it stops, please open an issue with the last lines you see.
+>
+> **1.0:** the kit was run from start to finish, and the game it built was played on a Switch 2: it starts, and a save loads. The route [by hand](#by-hand-what-you-need) was followed from an empty Ubuntu machine to a
 > finished build on 29 December 2026, in about 40 minutes. If the kit gives you trouble, use that one, and please open an issue.
 
 The rest of this page does the same by hand, without the kit.
@@ -219,7 +221,29 @@ slower SD card it can take longer, and the game itself may run less smoothly. It
 Saves go to `sdmc:/switch/fnxf_xiii-2/User/`. The DLC list and folder layout are in [FNXF XIII-2's README](../README.md).
 FNXF XIII-2 and Gungnir each have their own folder, so both games can be on the card.
 
-**Updating:** replace `fnxf_xiii-2.nro`, nothing else. Saves, settings and compiled shaders stay.
+## Your saves: back up and update
+
+Everything you saved is in one folder: **`/switch/fnxf_xiii-2/User/`** on the SD card. A new version never needs it to be emptied. Saves made
+with 1.0 work in 1.1.
+
+**Back up (do this first)**
+
+1. Close the game. Then turn the console off and put the SD card in your PC, or use an FTP program on the console.
+2. Copy the **whole** `User` folder to your PC, with everything in it, not only the files you recognise. Put the date in the name, for example `FFXIII-2 saves 2026-12-31`.
+3. Check that the copy has as many files as the folder on the card.
+
+**Update to a new version**
+
+1. Make the backup above.
+2. Replace only `/switch/fnxf_xiii-2/fnxf_xiii-2.nro` with the new one. Leave `User/`, `shaders/`, `assets/` and `fnxf_xiii_2_settings.ini` where they are.
+3. Start the game and load your save.
+
+**Do not delete or replace the whole `fnxf_xiii-2` folder.** Your saves are in it. On a Mac, dragging a folder over one with the same name replaces it.
+
+**Starting with a new folder or another SD card?** Set up the new version, but do not start it yet. Copy your `User` folder into
+`/switch/fnxf_xiii-2/`, so that you get `/switch/fnxf_xiii-2/User/` and not `User/User/`. Copy `fnxf_xiii_2_settings.ini` too if you want to keep your settings.
+
+**Putting a backup back:** close the game, rename the `User` folder on the card (keep it until you know the backup works), and copy the backup in its place under the name `User`.
 
 ## Settings
 
@@ -245,7 +269,7 @@ The percentage is how far the resolution may drop in busy scenes; in quiet ones 
 
 ## Known limits
 
-- Tested in one play session on one console. Areas after New Bodhum, DLC and a full playthrough are not confirmed.
+- Tested on one console. Areas after Bresha Ruins, DLC and a full playthrough are not confirmed.
 - Gameplay speed at 60 fps looked right in that session; it has not been compared with the original side by side.
 - Cutscenes can stutter and show screen tearing (a horizontal break in the picture).
 - Very short slowdowns happen now and then when the game needs a shader it has not met before (seen in the first battle, as in
@@ -339,7 +363,7 @@ smoothly. The first battle had a few very short slowdowns while new shaders were
 
 ### What could come next
 
-- A build with profile-guided optimisation, which FNXF XIII-2 recommends for the best speed. It has not been needed so far.
+- A locked 60 fps in the heaviest places. (A build with profile-guided optimisation, first on this list, came with 1.1.)
 - Shader lists that include what is found while playing, so new players have fewer of those short slowdowns.
 - Testing the rest of the game.
 

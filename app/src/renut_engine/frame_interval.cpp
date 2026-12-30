@@ -13,10 +13,13 @@
 // frame's input was read up to three frames before it was shown. The game's limiter holds the main thread itself, before
 // it reads input: nothing waits in a queue, as with the game's own 30 fps lock.
 #include "renut_engine/frame_interval.h"
+#include "renut_engine/gpu/render/dynamic_resolution.h"  // DrsNoSceneLately
 #include "renut_engine/display_sync.h"  // fnxf_xiii_2 (2026-10-29): the refresh rate, for movies
 
+#include <fmt/format.h>
 #include <rex/cvar.h>
 #include <rex/logging.h>
+#include <rex/platform.h>
 
 #include <algorithm>
 #include <atomic>
@@ -29,8 +32,15 @@ REXCVAR_DEFINE_INT32(fnxf_xiii_2_frame_interval, 0, "Game/Enhancements",
                      "as before")
     .range(0, 4);
 
+REXCVAR_DEFINE_BOOL(fnxf_xiii_2_bink_movies, true, "Game/Fixes",
+                    "FF XIII-2's prerendered movies (Bink) paced as movies: 30 fps, each image shown for two refreshes. Only "
+                    "with dynamic resolution on (it tells a movie from a 3D scene). false = as before: at the frame "
+                    "interval of play")
+    .lifecycle(rex::cvar::Lifecycle::kInitOnly);
+
 namespace rex::system {
 int OpenMovieFiles();  // sdk/src/system/xfile.cpp
+int OpenBinkMovies();  // sdk/src/system/xthread.cpp
 }
 
 namespace fnxf_xiii_2::frame_interval {
@@ -53,7 +63,13 @@ uint32_t MovieSwapIntervalFor(uint64_t period) {
   return 0u;
 }
 uint32_t MovieSwapInterval() {
-  return MovieSwapIntervalFor(fnxf_xiii_2::display_sync::RefreshPeriodNs());
+  const uint64_t period = fnxf_xiii_2::display_sync::RefreshPeriodNs();
+#if REX_PLATFORM_SWITCH2
+  // Switch 2: no vsync event, so the refresh is never measured (0). The frame limiter's own timer is 60 Hz.
+  if (period == 0)
+    return 2u;
+#endif
+  return MovieSwapIntervalFor(period);
 }
 
 void NoteMovie(bool playing) {
@@ -65,9 +81,9 @@ void NoteMovie(bool playing) {
     return;
   }
   const uint64_t period = fnxf_xiii_2::display_sync::RefreshPeriodNs();
-  if (const uint32_t n = MovieSwapIntervalFor(period))
-    REXLOG_INFO("[interval] movie: the display at every {} refreshes while it plays (30 fps; display {:.2f} Hz)", n,
-                1e9 / double(period));
+  if (const uint32_t n = MovieSwapInterval())
+    REXLOG_INFO("[interval] movie: the display at every {} refreshes while it plays (30 fps; display {})", n,
+                period ? fmt::format("{:.2f} Hz", 1e9 / double(period)) : std::string("taken as 60 Hz"));
   else
     REXLOG_INFO("[interval] movie: the game at the display's rate (1 vblank a frame), every refresh shown (display {})",
                 period ? fmt::format("{:.2f} Hz, not 60, 90 or 120", 1e9 / double(period))
@@ -76,7 +92,12 @@ void NoteMovie(bool playing) {
 }  // namespace
 
 bool MoviePlaying() {
-  return rex::system::OpenMovieFiles() > 0;
+  if (rex::system::OpenMovieFiles() > 0)
+    return true;
+  // A Bink movie may also be open beside a 3D scene (a screen in the world, one opened ahead): play keeps its frame
+  // rate then. Where it cannot be told (no dynamic resolution: its scene draws are not counted), nothing changes.
+  static const bool bink = REXCVAR_GET(fnxf_xiii_2_bink_movies);
+  return bink && rex::system::OpenBinkMovies() > 0 && renut::gpu::DrsNoSceneLately();
 }
 
 // fnxf_xiii_2 (2026-10-29): a prerendered movie (with a frame interval set): the game's limiter at 1 vblank and the

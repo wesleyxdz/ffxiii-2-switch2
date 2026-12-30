@@ -13,6 +13,7 @@
 #include <cstdio>
 #include <algorithm>
 #include <atomic>
+#include <mutex>
 #include <cstdlib>  // fnxf_xiii_2 (2026-10-24): switch_guest_thread_cores
 #include <string>
 #include <utility>
@@ -143,6 +144,30 @@ std::atomic<int32_t> g_guest_core_preferred{-1};
 #endif
 
 namespace rex::system {
+
+// Switch 2 (2026-12-29): FF XIII-2's prerendered movies are Bink, read from one container (alba_data\movie\movie*.x360.bin),
+// not FF XIII's .wmp files that xfile.cpp's OpenMovieFiles counts. Bink has a thread "Bink IO" for each open movie, from
+// its opening to its end: those are counted here (OpenBinkMovies, declared where it is used, app frame_interval.cpp).
+namespace {
+std::mutex g_bink_mutex;
+std::vector<const XThread*> g_bink_threads;
+std::atomic<int> g_open_binks{0};
+
+void NoteBinkThread(const XThread* thread, bool runs) {
+  std::lock_guard<std::mutex> lock(g_bink_mutex);
+  const auto at = std::find(g_bink_threads.begin(), g_bink_threads.end(), thread);
+  if (runs && at == g_bink_threads.end())
+    g_bink_threads.push_back(thread);
+  else if (!runs && at != g_bink_threads.end())
+    g_bink_threads.erase(at);
+  g_open_binks.store(int(g_bink_threads.size()), std::memory_order_relaxed);
+}
+}  // namespace
+
+int OpenBinkMovies() {
+  return g_open_binks.load(std::memory_order_relaxed);
+}
+
 // Switch 2 port (Murasama): the guest main thread's time in guest waits, for RexGuestMainWaitCumulative (the
 // renderer's hitch log). fnxf_xiii_2's thread layout does not count them yet: they stay 0.
 std::atomic<uint64_t> g_main_wait_n{0}, g_main_wait_ns{0};
@@ -190,6 +215,7 @@ XThread::XThread(KernelState* kernel_state, uint32_t stack_size, uint32_t xapi_t
 }
 
 XThread::~XThread() {
+  NoteBinkThread(this, false);
   if (main_fiber_) {
     main_fiber_->Destroy();
     main_fiber_ = nullptr;
@@ -277,6 +303,7 @@ void XThread::set_last_error(uint32_t error_code) {
 void XThread::set_name(const std::string_view name) {
   std::lock_guard<std::mutex> lock(thread_lock_);
   thread_name_ = fmt::format("{} ({:08X})", name, handle());
+  NoteBinkThread(this, name.starts_with("Bink IO"));
 
   if (thread_) {
     // May be getting set before the thread is created.
@@ -488,6 +515,26 @@ uint32_t GuestThreadCoresFor(uint32_t entry) {
       return t.mask;
   return 0;
 }
+// The core a thread of that entry point prefers among its mask's.
+int GuestThreadPreferredCoreFor(uint32_t entry, uint32_t mask) {
+#if REX_PLATFORM_SWITCH2
+  // Switch 2 (2026-12-29): the threads of one entry point in turn over cores 2-5, as Murasama (MGR) spreads its workers.
+  // With the highest core for each (below) the job workers and the effect threads all preferred core 5, which is also
+  // the pipeline compiles' and the record worker's (both at a higher priority). Only the preference: the mask is the same.
+  if ((mask & 0x3Cu) == 0x3Cu) {
+    static constexpr int kOrder[4] = {3, 4, 2, 5};
+    static std::mutex mutex;
+    static std::vector<std::pair<uint32_t, uint32_t>> turns;  // entry point, threads placed
+    std::lock_guard<std::mutex> lock(mutex);
+    auto at = std::find_if(turns.begin(), turns.end(), [entry](const auto& t) { return t.first == entry; });
+    if (at == turns.end())
+      at = turns.insert(turns.end(), {entry, 0u});
+    return kOrder[at->second++ & 3u];
+  }
+#endif
+  (void)entry;
+  return 31 - __builtin_clz(mask);
+}
 // Its priority, or 0 (unchanged).
 uint32_t GuestThreadPriorityFor(uint32_t entry) {
   for (const auto& t : GuestThreadPlacements())
@@ -678,7 +725,7 @@ X_STATUS XThread::Create() {
         RexSwitchSetCurrentThreadMask(g_guest_core_preferred.load(std::memory_order_relaxed), mask);
       // fnxf_xiii_2 (2026-10-24): switch_guest_thread_cores
       if (const uint32_t own = GuestThreadCoresFor(creation_params_.start_address)) {
-        const bool ok = RexSwitchSetCurrentThreadMask(31 - __builtin_clz(own), own);
+        const bool ok = RexSwitchSetCurrentThreadMask(GuestThreadPreferredCoreFor(creation_params_.start_address, own), own);
         if (REXCVAR_GET(log_diagnostics)) REXSYS_INFO("[threads] {} (entry {:08X}): cores mask {:X} (switch_guest_thread_cores){}", thread_name_,
                     creation_params_.start_address, own, ok ? "" : " NOT SET");
       }
@@ -758,6 +805,8 @@ X_STATUS XThread::Exit(int exit_code) {
   // while this method is still running.
   auto self = retain_object(this);
 
+  NoteBinkThread(this, false);
+
   // Mark as terminated before running down APCs.
   auto kthread = guest_object<X_KTHREAD>();
   kthread->terminated = 1;
@@ -814,6 +863,7 @@ X_STATUS XThread::Exit(int exit_code) {
 
 X_STATUS XThread::Terminate(int exit_code) {
   // TODO(benvanik): inform the profiler that this thread is exiting.
+  NoteBinkThread(this, false);
 
   // Set exit code.
   X_KTHREAD* thread = guest_object<X_KTHREAD>();
@@ -1799,7 +1849,9 @@ extern "C" uint32_t RexSetGuestThreadCoreLayout(int main_core, uint32_t others_m
       thread->thread()->set_affinity_mask(uint64_t(1) << main_core);
     } else if (const uint32_t own = rex::system::GuestThreadCoresFor(thread->creation_params()->start_address)) {
       // fnxf_xiii_2 (2026-10-24): switch_guest_thread_cores outranks the layout (threads made before the first Swap)
-      if (!RexSwitchSetThreadMaskOf(thread->thread()->native_handle(), 31 - __builtin_clz(own), own))
+      if (!RexSwitchSetThreadMaskOf(
+              thread->thread()->native_handle(),
+              rex::system::GuestThreadPreferredCoreFor(thread->creation_params()->start_address, own), own))
         thread->thread()->set_affinity_mask(own);
     } else if (!RexSwitchSetThreadMaskOf(thread->thread()->native_handle(), others_preferred, others_mask)) {
       thread->thread()->set_affinity_mask(others_mask);  // (the lowest core preferred)

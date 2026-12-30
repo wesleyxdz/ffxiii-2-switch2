@@ -1634,10 +1634,18 @@ void OnCopyHelperStart(uint32_t index) {
   const int priority = int(kRenderThreadPriority);
   const bool priority_ok = RexSwitchSetCurrentThreadPriorityOk(priority);
   const bool spread = index == 0 && helper0 < 0;  // cores 1 and 2, preferring 2
-  const bool core_ok = spread ? R_SUCCEEDED(svcSetThreadCoreMask(CUR_THREAD_HANDLE, 2, 0x6))
+#if REX_PLATFORM_SWITCH2
+  // Switch 2 (2026-12-29): cores 2-5, preferring 4: core 1 is the render thread's alone and helper 1 is on core 2.
+  constexpr int kSpreadPreferred = 4;
+  constexpr uint32_t kSpreadMask = 0x3C;
+#else
+  constexpr int kSpreadPreferred = 2;
+  constexpr uint32_t kSpreadMask = 0x6;
+#endif
+  const bool core_ok = spread ? R_SUCCEEDED(svcSetThreadCoreMask(CUR_THREAD_HANDLE, kSpreadPreferred, kSpreadMask))
                               : RexSwitchPinCurrentThreadToCore(core);
   if (REXCVAR_GET(log_diagnostics)) REXLOG_INFO("[renut] memexport copy helper {} at priority 0x{:X}{}, {}{}", index, priority,
-              priority_ok ? "" : " (NOT accepted)", spread ? std::string("cores 1-2") : fmt::format("core {}", core),
+              priority_ok ? "" : " (NOT accepted)", spread ? fmt::format("cores mask {:X}", kSpreadMask) : fmt::format("core {}", core),
               core_ok ? "" : " (NOT accepted)");
 #else
   (void)index;

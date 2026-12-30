@@ -1,4 +1,4 @@
-FF XIII-2 RECOMP 1.0: FINAL FANTASY XIII-2 ON THE NINTENDO SWITCH 2
+FF XIII-2 RECOMP 1.1: FINAL FANTASY XIII-2 ON THE NINTENDO SWITCH 2
 ===================================================================
 By recomp-nx, RAMIEL and wesleyxdz. Made from FNXF XIII-2 by recomp-nx and the Switch 2 layer of Gungnir by RAMIEL.
 
@@ -7,7 +7,7 @@ NO GAME FILES ARE INCLUDED. BRING YOUR OWN GAME. WE DO NOT SUPPORT PIRACY.
 You need your own, legally obtained Xbox 360 copy of Final Fantasy XIII-2 and its Title Update 6. There is no ready-made
 program either: you build your own from your copy. Do not ask for, share or link to game files, ISOs or built NROs.
 
-*** THIS IS THE FIRST RELEASE. EXPECT BUGS. ***
+*** THIS IS AN EARLY RELEASE. EXPECT BUGS. ***
 It was tested by one person, on one console, and only in the first part of the game.
 - The game can crash, freeze or stop loading. Graphics or sound errors, slowdowns and stutter are possible.
 - Cutscenes can stutter and show screen tearing (a horizontal break in the picture).
@@ -117,7 +117,7 @@ The game adds these by itself: User\ (your saves), log\, logs\, boot.txt and mor
 
      FF XIII-2 recomp
      Author: recomp-nx, RAMIEL, wesleyxdz
-     Version: 1.0
+     Version: 1.1
 
 2. The settings menu opens. These settings were tested, docked on a TV, at 60 fps:
 
@@ -162,8 +162,21 @@ On the Switch 2
 
 7. LATER
 --------
-Updating:   replace fnxf_xiii-2.nro. Your saves, settings and shaders stay.
-Saves:      \switch\fnxf_xiii-2\User\ . Copy that folder now and then as a backup.
+Your saves are all in one folder on the SD card:  \switch\fnxf_xiii-2\User\      Saves made with 1.0 work in 1.1.
+
+Back up     1. Close the game. Turn the console off and put the SD card in your PC (or use FTP).
+            2. Copy the WHOLE User folder to your PC, with everything in it. Put the date in its name.
+            3. Check that the copy has as many files as the folder on the card.
+Update      1. Back up first.
+            2. Replace only \switch\fnxf_xiii-2\fnxf_xiii-2.nro . Leave User\, shaders\, assets\ and
+               fnxf_xiii_2_settings.ini where they are.
+            DO NOT delete or replace the whole fnxf_xiii-2 folder: your saves are in it.
+            (On a Mac, dragging a folder over one with the same name replaces it.)
+New folder  Set up the new version, but do not start it yet. Copy your User folder into \switch\fnxf_xiii-2\
+or card     (not User\User\). Copy fnxf_xiii_2_settings.ini too if you want to keep your settings.
+Put back    Close the game, rename the User folder on the card (keep it until you know the backup works), and copy
+            your backup in its place under the name User.
+
 Clean up:   docker rmi ffxiii2-switch2-kit
             docker volume rm ffxiii2-switch2-work
 

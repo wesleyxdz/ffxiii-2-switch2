@@ -192,9 +192,13 @@ bool On() {
 
 }  // namespace
 
+// fnxf_xiii_2_contention.cpp: the game's function, or its native form.
+void FnxfTakeJob(PPCContext& __restrict ctx, uint8_t* base);
+void FnxfDispatchJobs(PPCContext& __restrict ctx, uint8_t* base);
+
 extern "C" REX_FUNC(sub_82886250) {
   if (!On()) {
-    __imp__sub_82886250(ctx, base);
+    FnxfTakeJob(ctx, base);
     return;
   }
   ThreadRow &row = Row();
@@ -219,7 +223,7 @@ extern "C" REX_FUNC(sub_82886250) {
     }
     t.job_start = 0;
   }
-  __imp__sub_82886250(ctx, base);
+  FnxfTakeJob(ctx, base);
   const int64_t t1 = NowNs();
   row.takes.fetch_add(1, std::memory_order_relaxed);
   row.take_ns.fetch_add(uint64_t(t1 - t0), std::memory_order_relaxed);
@@ -250,7 +254,7 @@ extern "C" REX_FUNC(sub_82886578) {
     if (last >= first)
       g_dispatch_levels.fetch_add(uint64_t(last - first + 1), std::memory_order_relaxed);
   }
-  __imp__sub_82886578(ctx, base);
+  FnxfDispatchJobs(ctx, base);
 }
 
 #endif  // __aarch64__

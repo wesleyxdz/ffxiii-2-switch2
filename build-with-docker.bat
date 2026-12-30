@@ -1,9 +1,9 @@
 @echo off
 rem Your disc and title update in, the folder for the SD card out. Needs Docker Desktop, running, and about 60 GB free.
 setlocal
-title FF XIII-2 recomp 1.0
+title FF XIII-2 recomp 1.1
 echo.
-echo   FF XIII-2 recomp 1.0  -  by recomp-nx, RAMIEL and wesleyxdz
+echo   FF XIII-2 recomp 1.1  -  by recomp-nx, RAMIEL and wesleyxdz
 echo   Bring your own game. Read INSTRUCTIONS.txt first.
 echo.
 cd /d "%~dp0"

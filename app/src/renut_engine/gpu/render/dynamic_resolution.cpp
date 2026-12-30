@@ -295,6 +295,10 @@ void DrsNoteSceneDraw(bool geometry) {
     ++g.other_draws;
 }
 
+bool DrsNoSceneLately() {
+  return DrsOn() && (g.gameplay_bits.load(std::memory_order_relaxed) & 0xFFu) == 0;
+}
+
 void DrsFrameStartLocked() {
   // fnxf_xiii_2 (2026-12-02): the console's mode, read here once a frame (console_mode.h: the frame interval follows
   // there). A change: the other page's part of the levels from this frame on; where one mode runs without dynamic

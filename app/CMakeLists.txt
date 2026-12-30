@@ -165,6 +165,7 @@ include(generated/rexglue.cmake)
 set_property(SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/generated/default/fnxf_xiii_2_register.cpp" APPEND PROPERTY COMPILE_OPTIONS -O0)
 set_property(SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/generated/default/fnxf_xiii_2_register.cpp" PROPERTY SKIP_PRECOMPILE_HEADERS ON)
 
+file(GLOB FNXF_XIII_2_NATIVE13 CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/cpu/native13/*.cpp)
 set(FNXF_XIII_2_SOURCES
     src/main.cpp
     src/cpu/fnxf_xiii_2_enhancements.cpp
@@ -181,6 +182,8 @@ set(FNXF_XIII_2_SOURCES
     src/cpu/fnxf_xiii_2_sync_diag.cpp  # fnxf_xiii_2 (2026-10-25): fnxf_xiii_2_diag_sync_waits  # fnxf_xiii_2 (2026-11-10): ported to FF XIII-2
     # src/cpu/fnxf_xiii_2_call_counts_diag.cpp  # fnxf_xiii_2 (2026-11-18): fnxf_xiii_2_diag_call_counts. TEMPORARY (diagnostic runs only: its hooks keep 24 functions from being called directly)
     src/cpu/fnxf_xiii_2_job_diag.cpp  # fnxf_xiii_2 (2026-10-25): fnxf_xiii_2_diag_jobs  [2026-11-18: ported to FF XIII-2 (sub_82886250)]
+    ${FNXF_XIII_2_NATIVE13}  # the native round: one file a game function (tools/direct_calls.py knows the folder)
+    src/cpu/fnxf_xiii_2_contention.cpp  # fnxf_xiii_2: fnxf_xiii_2_random_batch, _native_job_queue, _native_job_wait
     src/cpu/fnxf_xiii_2_native_locks.cpp  # fnxf_xiii_2 (2026-10-25): fnxf_xiii_2_native_game_locks  # fnxf_xiii_2 (2026-11-10): ported to FF XIII-2
     src/cpu/fnxf_xiii_2_native_vector.cpp  # fnxf_xiii_2 (2026-11-05): fnxf_xiii_2_native_vector, the byte-vector fill-insert  # fnxf_xiii_2 (2026-11-10): ported to FF XIII-2
     # src/cpu/fnxf_xiii_2_mover_diag.cpp  # fnxf_xiii_2 (2026-11-06): fnxf_xiii_2_diag_block_mover  [fnxf_xiii_2 (2026-11-09): FF XIII hooks, out until ported]
@@ -350,7 +353,7 @@ endif()
 rexglue_switch_add_nro(fnxf_xiii_2
     NAME "FF XIII-2 recomp"
     AUTHOR "recomp-nx, RAMIEL, wesleyxdz"
-    VERSION "1.0"
+    VERSION "1.1"
     ${FNXF_XIII_2_ICON_ARG}
     ${FNXF_XIII_2_ROMFS_ARG})
 

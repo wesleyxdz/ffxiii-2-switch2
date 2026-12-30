@@ -46,10 +46,16 @@ ln -sfn "$LIBS/portlibs/switch2/include/uam2rt.h" "$ROOT/switch2/drako/uam2rt.h"
 cd "$ROOT"
 echo "== code generation"
 env CC="$CC_HOST" CXX="$CXX_HOST" python3 build_switch.py --codegen-only --batched -j "$JOBS"
+echo "== the recorded profile (pgo/): what the compiler makes fast"
+GCOV=$DEVKITPRO/devkitA64/bin/aarch64-none-elf-gcov-tool
+rm -rf out/pgo-gcda
+python3 tools/pgo_unpack.py pgo out/pgo-gcda --gcov-tool "$GCOV"
+PROFILE_ID=$(cat pgo/run_*.fxpg pgo/functions.txt.gz | sha1sum | cut -c1-16)
 echo "== build"
 cmake -S app -B out/nx2 -G Ninja -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_TOOLCHAIN_FILE="$ROOT/switch2/cmake/switch2-devkitA64.cmake" -DREXSDK_DIR="$ROOT/sdk" \
-    -DREX_OUTPUT_DIR="$ROOT/out/nx2/sdk-lib" -DFF13_DRAKO3D_ROOT="$LIBS" -DFF13_DRAKO_GLSLANG="$GLSLANG"
+    -DREX_OUTPUT_DIR="$ROOT/out/nx2/sdk-lib" -DFF13_DRAKO3D_ROOT="$LIBS" -DFF13_DRAKO_GLSLANG="$GLSLANG" \
+    -DFNXF_XIII_2_LTO=OFF -DFNXF_XIII_2_PGO=use -DFNXF_XIII_2_PGO_DIR="$ROOT/out/pgo-gcda" -DFNXF_XIII_2_PGO_PROFILE_ID="$PROFILE_ID"
 ninja -C out/nx2 -j "$JOBS"
 
 SD=$ROOT/out/sd/switch/fnxf_xiii-2

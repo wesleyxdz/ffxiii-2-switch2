@@ -56,7 +56,9 @@ def CodeOnly(text):
 
 
 def hooked():
-    names = set()
+    # app/native13_recipes/<address>.txt: a native function that tools/native13_make.py writes after this pass has run.
+    recipes = os.path.join(APP, 'native13_recipes')
+    names = {'sub_' + f[:8] for f in (os.listdir(recipes) if os.path.isdir(recipes) else ()) if f.endswith('.txt')}
     for root in SOURCES:
         if os.path.isfile(root):
             paths = [root]
@@ -64,6 +66,13 @@ def hooked():
             paths = [os.path.join(d, f) for d, _, fs in os.walk(root) for f in fs
                      if not f.endswith(('.a', '.obj', '.o', '.png', '.jpg', '.bin', '_all.inc', '_all.inc'))]
         for path in paths:
+            # native13/<address>.cpp: one hook a file, its name. The native code in it calls hundreds of game functions
+            # by name; counting those as hooked would stop GCC from inlining them anywhere.
+            m = re.search(r'[/\\]native13[/\\]([0-9A-F]{8})\.cpp$', path)
+            if m or re.search(r'[/\\]native13[/\\]switches\.cpp$', path):
+                if m:
+                    names.add('sub_' + m.group(1))
+                continue
             try:
                 text = open(path, encoding='utf-8', errors='ignore').read()
             except OSError:

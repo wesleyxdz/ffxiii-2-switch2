@@ -468,6 +468,9 @@ def post_codegen():
         d = os.path.join(gen_root, name)
         if os.path.isdir(d) and any(f.endswith('_pch.h') for f in os.listdir(d)):
             run([sys.executable, os.path.join(ROOT, 'tools', 'post_codegen_switch.py'), '--gen', d])
+    # The native functions that follow the game's own code: made here from the code generated above, by their recipes.
+    run([sys.executable, os.path.join(ROOT, 'tools', 'native13_make.py'), GEN, os.path.join(APP, 'native13_recipes'),
+         os.path.join(APP, 'src', 'cpu', 'native13')])
 
 
 def write_symbols(dkp, elf, out):

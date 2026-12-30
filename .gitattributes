@@ -9,3 +9,5 @@
 *.patch -text
 *.bat text eol=crlf
 switch2/docker/Dockerfile text eol=lf
+# Recipes are read byte for byte
+/app/native13_recipes/*.txt -text
