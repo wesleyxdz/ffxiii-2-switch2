@@ -3,8 +3,7 @@
 /bin/
 /pgo/*
 !/pgo/functions.txt.gz
-!/pgo/run_1798663180.fxpg
-!/pgo/run_1798663180.prepass.fxpg
+!/pgo/run_*.fxpg
 /pgo-o2/
 __pycache__/
 # Switch 2 port: local outputs

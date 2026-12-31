@@ -178,7 +178,9 @@ def main():
         print('post_codegen_switch: no %s (the code generator writes it when REXGLUE_DUMP_IMAGE names it, as '
               'build_switch.py does): ro_constants.py, ro_constants_cfg.py, leaf_dead_stores.py and dead_ctx_defs.py '
               'are skipped' % RO_IMAGE, flush=True)
-    for p in PASSES:
+    # Two rounds: a pass finds more after the later ones have run (ro_constants.py, the loop barriers), and the tested
+    # build had two (its natives were added after the first). One round builds a slightly different game.
+    for p in PASSES * 2:
         args = POSITIONAL[p](a.gen) if p in POSITIONAL else ['--gen', a.gen]
         if args is None:  # a pass that is not for this tree
             continue

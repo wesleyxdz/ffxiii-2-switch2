@@ -174,7 +174,7 @@ def with_summary(objects):
 # ("rexcore.dir#D_#projects#fnxf_xiii_2#sdk#src#..."); that part is replaced by this project's folder, so a
 # profile made in another folder (or on another PC) still finds them. Every other name is relative to the build folder.
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOT_IN_NAME = re.compile(r'(\.dir#)(.+?)(#(?:sdk|app)#)')
+ROOT_IN_NAME = re.compile(r'(\.dir#)(.+?)(#(?:sdk|app|switch2)#)')
 
 
 def mangled_root():

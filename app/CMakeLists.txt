@@ -78,7 +78,9 @@ set(FNXF_XIII_2_PGO_DIR "${CMAKE_BINARY_DIR}/pgo" CACHE PATH "The profile (FNXF_
 if(CMAKE_HOST_WIN32)
     file(TO_NATIVE_PATH "${CMAKE_BINARY_DIR}" FNXF_XIII_2_PGO_PREFIX)
 else()
-    set(FNXF_XIII_2_PGO_PREFIX "${CMAKE_BINARY_DIR}")
+    # fnxf_xiii_2 (2026-12-31): the real path: GCC takes its working folder without symbolic links, and the kit's out/ is one
+    # (docker/run.sh: /port/out -> /work/out), so not one profile was found there.
+    file(REAL_PATH "${CMAKE_BINARY_DIR}" FNXF_XIII_2_PGO_PREFIX)
 endif()
 # fnxf_xiii_2 (2026-10-26): the profiling build numbers its functions inside their file (the same wherever the project
 # is) and writes each object's function list (-ftest-coverage: a .gcno beside it, the code unchanged); the release
@@ -350,10 +352,12 @@ if(IS_DIRECTORY "${FNXF_XIII_2_TEX_DIR}" OR FNXF_XIII_2_ROMFS_SHADER_FILES)
         VERBATIM)
     set(FNXF_XIII_2_ROMFS_ARG ROMFS "${FNXF_XIII_2_ROMFS_DIR}")
 endif()
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/../kit.txt" FNXF_XIII_2_KIT_VERSION REGEX "^VERSION=")
+string(REPLACE "VERSION=" "" FNXF_XIII_2_KIT_VERSION "${FNXF_XIII_2_KIT_VERSION}")
 rexglue_switch_add_nro(fnxf_xiii_2
     NAME "FF XIII-2 recomp"
     AUTHOR "recomp-nx, RAMIEL, wesleyxdz"
-    VERSION "1.1"
+    VERSION "${FNXF_XIII_2_KIT_VERSION}"
     ${FNXF_XIII_2_ICON_ARG}
     ${FNXF_XIII_2_ROMFS_ARG})
 

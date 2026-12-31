@@ -57,8 +57,7 @@ ARM64-code, op de Switch 2 onder [kaiHEN](https://github.com/ouncebrew/kaihen).
 5. Bij de eerste start maakt de game eenmalig alle shaders. Op een snelle **microSD Express-kaart**, het type voor de Switch 2, duurt dat
    **gemiddeld ongeveer 20 minuten**. Op een oudere, tragere SD-kaart kan het langer duren en kan ook de game zelf minder goed draaien. Laat de console aan de lader.
 
-**[INSTRUCTIONS.txt](../INSTRUCTIONS.txt)** legt elke stap uit, met de volledige mappenstructuur (Engels). Versie 1.1 zelf is gebouwd en gespeeld,
-maar de bouwdoos van 1.1 wordt nog van begin tot eind getest; stopt hij, open dan een issue met de laatste regels. Bij 1.0 is de bouwdoos van begin
+**[INSTRUCTIONS.txt](../INSTRUCTIONS.txt)** legt elke stap uit, met de volledige mappenstructuur (Engels). Bij 1.0 is de bouwdoos van begin
 tot eind gedraaid, en de game die eruit kwam is op een Switch 2 gespeeld. Ook de route met de hand is getest. Liever alles met de hand? Dat staat op
 de [Engelse pagina](README.md#by-hand-what-you-need).
 

@@ -1,12 +1,13 @@
 @echo off
 rem Your disc and title update in, the folder for the SD card out. Needs Docker Desktop, running, and about 60 GB free.
 setlocal
-title FF XIII-2 recomp 1.1
+cd /d "%~dp0"
+for /f "tokens=2 delims==" %%v in ('findstr /b "VERSION=" kit.txt') do set "KITVERSION=%%v"
+title FF XIII-2 recomp %KITVERSION%
 echo.
-echo   FF XIII-2 recomp 1.1  -  by recomp-nx, RAMIEL and wesleyxdz
+echo   FF XIII-2 recomp %KITVERSION%  -  by recomp-nx, RAMIEL and wesleyxdz
 echo   Bring your own game. Read INSTRUCTIONS.txt first.
 echo.
-cd /d "%~dp0"
 docker info >nul 2>&1
 if errorlevel 1 (
     echo Docker Desktop is not running. Install it from https://www.docker.com/products/docker-desktop/ , start it, and try again.
@@ -19,7 +20,7 @@ docker build -t ffxiii2-switch2-kit -f switch2/docker/Dockerfile .
 if errorlevel 1 goto failed
 set "JOBSARG="
 if defined JOBS set "JOBSARG=-e JOBS=%JOBS%"
-docker run --rm %JOBSARG% -v "%cd%\put-your-game-here:/game:ro" -v "%cd%\for-your-sd-card:/out" -v ffxiii2-switch2-work:/work ffxiii2-switch2-kit
+docker run --rm %JOBSARG% -e KIT_ANY_CODE -v "%cd%\put-your-game-here:/game:ro" -v "%cd%\for-your-sd-card:/out" -v ffxiii2-switch2-work:/work ffxiii2-switch2-kit
 if errorlevel 1 goto failed
 explorer "%cd%\for-your-sd-card"
 pause

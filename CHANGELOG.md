@@ -25,6 +25,8 @@ It is not a locked 60 fps everywhere yet.
 **The kit**
 
 - 93 of the native functions still follow the game's own code in places. That code is not in this repository: the kit makes those files on your PC from your own game (`tools/native13_make.py`, `app/native13_recipes`) and checks that each is identical to the tested one.
+- Fixed after the release, on 31 December 2026: the first 1.1 kit did not use the recording of real play, and made slightly different code than the build that was played. It built a working but slower game. If you downloaded 1.1 before this fix, download it again and build again. Your saves stay as they are.
+- The kit checks itself: it stops when its files do not fit together, when the code it made is not that of the tested build, or when the recording was not used (`tools/kit_check.py`). How to make a next version is in `tools/NEW-VERSION.md`.
 - The guide explains how to back up your saves and take them to the new version.
 
 **Known problems**

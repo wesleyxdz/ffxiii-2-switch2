@@ -1,0 +1,4 @@
+# What changes with every version of the kit. The scripts and the build read it here; tools/kit_refresh.py sets it.
+# How to make a new version: tools/NEW-VERSION.md
+VERSION=1.1
+PROFILE=run_1798663180

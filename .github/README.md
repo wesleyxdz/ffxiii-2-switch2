@@ -75,8 +75,6 @@ the console's firmware for this.
 **[INSTRUCTIONS.txt](../INSTRUCTIONS.txt)** explains every step, with the complete folder structure for the PC and the SD card, the settings,
 and what to do when something goes wrong.
 
-> **1.1:** the game itself was built and played, but the full run of this kit from an empty start is still being tested. If it stops, please open an issue with the last lines you see.
->
 > **1.0:** the kit was run from start to finish, and the game it built was played on a Switch 2: it starts, and a save loads. The route [by hand](#by-hand-what-you-need) was followed from an empty Ubuntu machine to a
 > finished build on 29 December 2026, in about 40 minutes. If the kit gives you trouble, use that one, and please open an issue.
 
